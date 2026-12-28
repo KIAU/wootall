@@ -128,7 +128,7 @@ const Game = (() => {
     let instant = at?.instant, forced = at?.char, jump = at?.puzzle;
     const background = id => root.style.backgroundImage = img(id) ? `url("${img(id)}")` : 'none';
     function screen(heading, playing) {
-      clearInterval(timer); root.onclick = null; root.textContent = ''; root.scrollTop = 0;
+      clearInterval(timer); root.onclick = null; root.textContent = ''; root.scrollTop = 0; root.style.display = 'none'; void root.offsetHeight; root.style.display = '';
       root.classList.toggle('playing', !!playing);
       theme(); root.style.fontFamily = {sans: '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif', serif: '"Noto Serif TC","Songti TC",PMingLiU,serif', kai: '"Kaiti TC",BiauKai,DFKai-SB,serif'}[story.font]; root.style.setProperty('--fs', set.size + 'px');
       if (!playing) { history = []; scene = null; background(story.ui.bg); root.append(mark(place(el('h1', '', heading), 'title'), story, 'title')); }
