@@ -124,7 +124,7 @@ const Game = (() => {
       for (const [k, t] of Object.entries(story.theme)) for (const [p, v] of Object.entries(t)) root.style.setProperty(`--${k}-${p}`, ['r', 'h', 'size'].includes(p) ? v + 'px' : ['top', 'bottom', 'width', 'height', 'x'].includes(p) ? v + '%' : v);
       for (const k of ['box', 'name', 'choice', 'menu', 'back', 'panel']) { const t = story.theme[k]; root.style.setProperty(`--${k}-fill`, `linear-gradient(${t.angle}deg,${rgba(t.c1, t.a)},${rgba(t.c2, t.a)})`); }
     }
-    const place = (e, key, p = story.pos[key]) => { if (p) { e.style.translate = `${p.x}cqw ${p.y}cqh`; e.style.scale = p.s / 100; } return e; };
+    const place = (e, key, p = story.pos[key]) => { if (key) e.art = {id: key}; if (p) { e.style.translate = `${p.x}cqw ${p.y}cqh`; e.style.scale = p.s / 100; } return e; };
     let instant = at?.instant, forced = at?.char, jump = at?.puzzle;
     const background = id => root.style.backgroundImage = img(id) ? `url("${img(id)}")` : 'none';
     function screen(heading, playing) {
@@ -174,7 +174,7 @@ const Game = (() => {
       screen(tx.chapters); mark(root.firstChild, tx, 'chapters'); back(home);
       story.chapters.forEach((c, i) => {
         if (c.hidden) return;
-        const b = mark(place(btn(c.title, () => play(i, c.start), 'btn', c.image), null, c.pos), c, 'title');
+        const b = mark(place(btn(c.title, () => play(i, c.start), 'btn', c.image), null, c.pos), c, 'title'); b.art = {id: 'ch' + i, obj: c};
         if (c.locked) {
           b.disabled = true;
           if (img(story.ui.lock)) { const l = el('img', 'lock'); l.src = img(story.ui.lock); l.alt = '未開放'; b.prepend(l); }
@@ -198,7 +198,7 @@ const Game = (() => {
       music(node.music, node.restart);
       const items = (node.items || []).filter(t => img(story.objects[t.obj]?.img));
       const who = story.chars[forced || node.char]; forced = null;
-      if (who && img(who.img)) { const e = el('img', 'char'); e.src = img(who.img); e.alt = who.name; Object.assign(e.style, {left: who.x + '%', bottom: who.y + '%', height: who.h + '%'}); root.append(e); }
+      if (who && img(who.img)) { const e = el('img', 'char'); e.src = img(who.img); e.alt = who.name; Object.assign(e.style, {left: who.x + '%', bottom: who.y + '%', height: who.h + '%'}); e.art = {id: 'char', obj: who}; root.append(e); }
       const box = el('div', 'dialog'), p = mark(el('p'), node, 'text');
       if (node.speaker) box.append(mark(place(el('strong', 'speaker', node.speaker), 'name'), node, 'speaker'));
       box.append(p); root.append(place(box, 'dialog'));
@@ -209,7 +209,7 @@ const Game = (() => {
           light.append(pic); btn('✕', () => light.remove(), 'close', null, light).ariaLabel = '關閉'; root.append(light);
         }, 'item');
         const pic = el('img'); pic.src = img(o.img); pic.alt = o.name; b.append(pic);
-        Object.assign(b.style, {left: t.x + '%', top: t.y + '%', width: t.w + '%'});
+        Object.assign(b.style, {left: t.x + '%', top: t.y + '%', width: t.w + '%'}); b.art = {id: 'item' + node.items.indexOf(t), obj: t};
       });
       const options = () => {
         const list = place(el('div', 'choices'), 'choices'); root.append(list);
