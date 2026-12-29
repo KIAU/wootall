@@ -7,12 +7,43 @@ const Game = (() => {
     menu: {c1: '#2a335c', c2: '#4b568c', a: 90, angle: 135, r: 12, tc: '#ffffff', top: 20, width: 100},
     back: {c1: '#000000', c2: '#000000', a: 60, angle: 90, r: 8, tc: '#ffffff'},
     panel: {c1: '#1c2340', c2: '#1c2340', a: 90, angle: 180, r: 12, tc: '#ffffff'},
+    history: {c1: '#000000', c2: '#000000', a: 60, angle: 90, r: 8, tc: '#ffffff'},
+    log: {c1: '#10142a', c2: '#10142a', a: 96, angle: 180, r: 0, tc: '#ffffff', nc: '#ffc45c'},
+    list: {gap: 12, width: 100, tall: 52, x: 0},
     slider: {track: '#8c93c4', thumb: '#ffc45c', h: 6, size: 24}
   };
   const audio = new Audio(), sound = {vol: 60, mute: false};
   let track = ''; audio.loop = true;
   const mark = (e, o, k) => { e.editRef = [o, k]; return e; };
   const TEXTS = {"start": "開始遊戲", "settings": "設定", "help": "玩法說明", "helpBody": "點「開始遊戲」選章節。\n閱讀時點畫面任一處繼續；文字還在跑時，點一下會全部顯示。\n出現選項時，點選項決定走向。\n左上角箭頭可回主畫面。遊戲不存檔。", "chapters": "選擇章節", "size": "文字大小", "speed": "顯示速度", "sample": "這是目前的文字大小。", "volume": "音樂音量", "mute": "靜音", "log": "回顧", "logTitle": "對話回顧", "next": "繼續", "replay": "重玩本章", "menu": "回章節選單", "skip": "跳過", "win": "通關！", "wrongCode": "密碼不對", "wrongOrder": "順序不對，重新開始", "unset": "這個玩法還沒設定完成。", "missing": "這個分支還沒寫好。"};
+  for (const k of ['box', 'name', 'choice', 'menu', 'back', 'panel', 'history', 'log']) Object.assign(DEF[k], {bw: 0, bc: '#ffffff'});
+  Object.assign(DEF, {
+    title: {c1: '#000000', c2: '#000000', a: 0, angle: 90, r: 8, tc: '#ffffff'},
+    key: {c1: '#1c2340', c2: '#3b4580', a: 88, angle: 90, r: 24, tc: '#ffffff'},
+    note: {c1: '#000000', c2: '#000000', a: 65, angle: 90, r: 8, tc: '#ffffff'},
+    close: {c1: '#ffffff', c2: '#ffffff', a: 100, angle: 90, r: 40, tc: '#000000'}
+  });
+  const GROUPS = ['box', 'name', 'choice', 'menu', 'back', 'panel', 'history', 'log', 'title', 'key', 'note', 'close'];
+  for (const k of GROUPS) DEF[k] = {bw: 0, bc: '#ffffff', fz: k === 'title' ? 180 : k === 'history' ? 85 : k === 'back' ? 170 : 100, ...DEF[k]};
+  for (const k of GROUPS) DEF[k] = {wd: 0, ht: 0, ...DEF[k]};
+  const plain = t => (t || '').replace(/⟦[^|⟧]*\|([^⟧]*)⟧/g, '$1');
+  function rich(t) {
+    const out = [];
+    for (const part of (t || '').split(/(⟦[^|⟧]*\|[^⟧]*⟧)/)) {
+      const m = part.match(/^⟦([^|⟧]*)\|([^⟧]*)⟧$/), [fz, color, fx] = m ? m[1].split(',') : [];
+      for (const c of Array.from(m ? m[2] : part)) out.push({c, fz, color, fx});
+    }
+    return out;
+  }
+  function glyph(g, i) {
+    if (!g.fz && !g.color && !g.fx) return document.createTextNode(g.c);
+    const e = document.createElement('span'); e.textContent = g.c; if (g.fx) e.className = 'fx-' + g.fx;
+    if (g.fz) e.style.fontSize = g.fz / 100 + 'em'; if (g.color) e.style.color = g.color; e.style.animationDelay = i * 0.06 + 's';
+    return e;
+  }
+  const CAP = {menu: 320, choice: 320, back: 56, history: 72, key: 90, close: 44}, dims = {};
+  const kind = e => { const id = e.art?.id || ''; return e.matches('.choice') ? 'choice' : e.matches('.key') ? 'key' : e.matches('.close') ? 'close' : id === 'history' || e.matches('.history') ? 'history' : id === 'back' || e.matches('.back') ? 'back' : e.matches('.btn') || /^(start|settings|help|ch\d+)$/.test(id) ? 'menu' : null; };
+  DEF.menu.gap = 12; DEF.choice.gap = 10;
   function upgrade(s) {
     s.texts ||= {}; for (const k in TEXTS) s.texts[k] ??= TEXTS[k];
     s.objects ||= {}; s.music ||= {};
@@ -79,33 +110,24 @@ const Game = (() => {
         face(e, t.obj); at(e, t.x, t.y, t.w);
         if (b.t !== 'place') return;
         let from = null;
-        e.onpointerdown = ev => { ev.preventDefault(); from = [ev.clientX - e.offsetLeft, ev.clientY - e.offsetTop]; e.setPointerCapture(ev.pointerId); };
-        e.onpointermove = ev => { if (from) { e.style.left = (ev.clientX - from[0]) / field.clientWidth * 100 + '%'; e.style.top = (ev.clientY - from[1]) / field.clientHeight * 100 + '%'; } };
+        e.onpointerdown = ev => { ev.preventDefault(); const z = field.getBoundingClientRect().width / field.clientWidth; from = [ev.clientX / z - e.offsetLeft, ev.clientY / z - e.offsetTop, z]; e.setPointerCapture(ev.pointerId); };
+        e.onpointermove = ev => { if (from) { e.style.left = (ev.clientX / from[2] - from[0]) / field.clientWidth * 100 + '%'; e.style.top = (ev.clientY / from[2] - from[1]) / field.clientHeight * 100 + '%'; } };
         e.onpointercancel = () => from = null;
         e.onpointerup = () => {
           if (!from) return; from = null;
           if (Math.hypot(parseFloat(e.style.left) - t.tx, parseFloat(e.style.top) - t.ty) < 12) { at(e, t.tx, t.ty, t.w); e.disabled = true; if (!--left) done(); }
         };
       });
-    } else if (b.t === 'cube') {
-      if (!list.length) return bad();
-      const view = el('div', 'view'), cube = el('div', 'cube'); view.append(cube); stage.append(view);
-      for (let k = 0; k < 6; k++) { const f = el('div', 'face f' + k); face(f, b.list[k]?.obj); cube.append(f); }
-      let m = new DOMMatrix().rotateAxisAngle(1, 0, 0, -18).rotateAxisAngle(0, 1, 0, 28), from = null;
-      const paint = () => cube.style.transform = `translateZ(-90px) ${m}`;
-      view.onpointerdown = e => { e.preventDefault(); from = [e.clientX, e.clientY]; view.setPointerCapture(e.pointerId); };
-      view.onpointerup = view.onpointercancel = () => from = null;
-      view.onpointermove = e => {
-        if (!from) return;
-        const dx = e.clientX - from[0], dy = e.clientY - from[1], d = Math.hypot(dx, dy); if (!d) return;
-        from = [e.clientX, e.clientY];
-        m = new DOMMatrix().rotateAxisAngle(-dy, dx, 0, d * 0.6).multiply(m); paint();
-      };
-      paint(); mark(btn(tx.next, done, 'choice', null, stage), tx, 'next');
     }
   }
   function start(root, story, at, urls = {}) {
     upgrade(story);
+    const holder = root.parentElement;
+    const fit = () => {
+      const W = holder.clientWidth, H = holder.clientHeight, w = Math.min(W, H * 0.6), s = w / 390;
+      if (s) Object.assign(root.style, {position: 'absolute', width: '390px', maxWidth: 'none', height: H / s + 'px', left: (W - w) / 2 + 'px', top: '0', margin: '0', transformOrigin: '0 0', transform: `scale(${s})`});
+    };
+    root.ro?.disconnect(); root.ro = new ResizeObserver(fit); root.ro.observe(holder); fit();
     const tx = story.texts;
     const tbtn = (k, fn, cls, pic, parent) => mark(btn(tx[k], fn, cls, pic, parent), tx, k);
     const url = s => s && (urls[s] || s);
@@ -121,16 +143,34 @@ const Game = (() => {
     let timer, scene, history = [];
     const img = id => url(story.images[id]);
     function theme() {
-      for (const [k, t] of Object.entries(story.theme)) for (const [p, v] of Object.entries(t)) root.style.setProperty(`--${k}-${p}`, ['r', 'h', 'size'].includes(p) ? v + 'px' : ['top', 'bottom', 'width', 'height', 'x'].includes(p) ? v + '%' : v);
-      for (const k of ['box', 'name', 'choice', 'menu', 'back', 'panel']) { const t = story.theme[k]; root.style.setProperty(`--${k}-fill`, `linear-gradient(${t.angle}deg,${rgba(t.c1, t.a)},${rgba(t.c2, t.a)})`); }
+      for (const [k, t] of Object.entries(story.theme)) for (const [p, v] of Object.entries(t)) if ((p === 'wd' || p === 'ht') && !v) root.style.removeProperty(`--${k}-${p}`); else root.style.setProperty(`--${k}-${p}`, ['r', 'h', 'size', 'bw', 'gap', 'tall', 'wd', 'ht'].includes(p) ? v + 'px' : ['top', 'bottom', 'width', 'height', 'x'].includes(p) ? v + '%' : v);
+      for (const k of ['box', 'name', 'choice', 'menu', 'back', 'panel', 'history', 'log', 'title', 'key', 'note', 'close']) { const t = story.theme[k]; root.style.setProperty(`--${k}-fill`, `linear-gradient(${t.angle}deg,${rgba(t.c1, t.a)},${rgba(t.c2, t.a)})`); }
     }
     const place = (e, key, p = story.pos[key]) => { if (key) e.art = {id: key}; if (p) { e.style.translate = `${p.x}cqw ${p.y}cqh`; e.style.scale = p.s / 100; } return e; };
     let instant = at?.instant, forced = at?.char, jump = at?.puzzle;
+    function pictures() {
+      for (const k of [...GROUPS, 'slider']) { const src = img(story.ui['img_' + k]); if (src) root.style.setProperty(`--${k}-img`, `url("${src}")`); else root.style.removeProperty(`--${k}-img`); }
+    }
+    function fitButtons() {
+      root.querySelectorAll('button').forEach(b => {
+        const g = kind(b); if (!g) return;
+        const whole = b.classList.contains('imgbtn'), src = whole ? b.querySelector('img')?.src : img(story.ui['img_' + g]);
+        if (!src) return;
+        const apply = ([w, h]) => {
+          const t = story.theme[g];
+          Object.assign(b.style, {width: (t.wd || Math.min(w, CAP[g])) + 'px', maxWidth: '100%', minWidth: '0', minHeight: '0', height: t.ht ? t.ht + 'px' : 'auto', aspectRatio: t.ht ? 'auto' : `${w} / ${h}`, padding: '0'});
+          if (!whole) Object.assign(b.style, {backgroundSize: '100% 100%', border: '0'});
+        };
+        if (dims[src]) return apply(dims[src]);
+        const probe = new Image(); probe.onload = () => apply(dims[src] = [probe.naturalWidth, probe.naturalHeight]); probe.src = src;
+      });
+    }
+    root.mo?.disconnect(); root.mo = new MutationObserver(fitButtons); root.mo.observe(root, {childList: true, subtree: true});
     const background = id => root.style.backgroundImage = img(id) ? `url("${img(id)}")` : 'none';
     function screen(heading, playing) {
-      clearInterval(timer); root.onclick = null; root.textContent = ''; root.scrollTop = 0; root.style.display = 'none'; void root.offsetHeight; root.style.display = '';
+      clearInterval(timer); root.onclick = null; root.textContent = ''; root.scrollTop = 0; if (!playing) { root.style.display = 'none'; void root.offsetHeight; root.style.display = ''; }
       root.classList.toggle('playing', !!playing);
-      theme(); root.style.fontFamily = {sans: '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif', serif: '"Noto Serif TC","Songti TC",PMingLiU,serif', kai: '"Kaiti TC",BiauKai,DFKai-SB,serif'}[story.font]; root.style.setProperty('--fs', set.size + 'px');
+      theme(); pictures(); root.style.fontFamily = {sans: '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif', serif: '"Noto Serif TC","Songti TC",PMingLiU,serif', kai: '"Kaiti TC",BiauKai,DFKai-SB,serif'}[story.font]; root.style.setProperty('--fs', set.size + 'px');
       if (!playing) { history = []; scene = null; background(story.ui.bg); root.append(mark(place(el('h1', '', heading), 'title'), story, 'title')); }
     }
     function btn(text, fn, cls = 'btn', picture, parent = root) {
@@ -148,11 +188,11 @@ const Game = (() => {
       place(tbtn('help', help, 'btn', story.ui.help, m), 'help');
     }
     function help() {
-      screen(tx.help); mark(root.firstChild, tx, 'help'); back(home);
+      screen(tx.help); mark(root.firstChild, tx, 'help'); back(home); background(story.ui.bg_help || story.ui.bg);
       root.append(place(mark(el('p', 'panel', tx.helpBody), tx, 'helpBody'), 'helpPanel'));
     }
     function settings() {
-      screen(tx.settings); mark(root.firstChild, tx, 'settings'); back(home);
+      screen(tx.settings); mark(root.firstChild, tx, 'settings'); back(home); background(story.ui.bg_settings || story.ui.bg);
       const panel = place(el('div', 'panel'), 'panel'); root.append(panel);
       const slider = (name, key, min, max) => {
         const label = mark(el('label', '', tx[name]), tx, name), input = el('input');
@@ -171,10 +211,10 @@ const Game = (() => {
       }
     }
     function chapters() {
-      screen(tx.chapters); mark(root.firstChild, tx, 'chapters'); back(home);
+      screen(tx.chapters); mark(root.firstChild, tx, 'chapters'); back(home); background(story.ui.bg_chapters || story.ui.bg);
       story.chapters.forEach((c, i) => {
         if (c.hidden) return;
-        const b = mark(place(btn(c.title, () => play(i, c.start), 'btn', c.image), null, c.pos), c, 'title'); b.art = {id: 'ch' + i, obj: c};
+        const b = mark(place(btn(c.title, () => play(i, c.start), 'btn', c.image), null, c.pos), c, 'title'); b.art = {id: 'ch' + i, obj: c}; b.classList.add('chap');
         if (c.locked) {
           b.disabled = true;
           if (img(story.ui.lock)) { const l = el('img', 'lock'); l.src = img(story.ui.lock); l.alt = '未開放'; b.prepend(l); }
@@ -183,7 +223,7 @@ const Game = (() => {
       });
     }
     function showLog() {
-      const log = el('div', 'light log'), list = el('div');
+      const log = el('div', 'light log'), list = el('div'); log.art = {id: 'log'};
       history.forEach(h => { if (h.who) list.append(el('strong', '', h.who)); list.append(el('p', '', h.text)); });
       log.append(mark(el('h2', '', tx.logTitle), tx, 'logTitle'), list);
       btn('✕', () => log.remove(), 'close', null, log).ariaLabel = '關閉';
@@ -191,14 +231,28 @@ const Game = (() => {
     }
     function play(i, id) {
       const c = story.chapters[i], node = c.nodes[id];
+      const prev = root.querySelector('.char');
+      const prevBg = root.querySelector('.bg');
       screen('', true); back(home);
       if (!node) { root.append(mark(el('p', 'dialog', tx.missing), tx, 'missing')); return; }
       scene = node.scene || scene || c.scene;
-      background(story.scenes[scene]?.img);
+      if (at?.scene) scene = at.scene;
+      background();
+      const set_ = story.scenes[scene];
+      if (set_ && img(set_.img)) {
+        const f = {zoom: 100, x: 0, y: 0, blur: 0, bright: 100, sat: 100, hue: 0, sepia: 0, vig: 0, tint: '#000000', ta: 0, ...set_.fx};
+        const bg = prevBg || el('div', 'bg'), url_ = `url("${img(set_.img)}")`;
+        if (bg.dataset.src !== url_) { bg.dataset.src = url_; bg.style.backgroundImage = url_; }
+        Object.assign(bg.style, {transform: `translate(${f.x}%, ${f.y}%) scale(${f.zoom / 100})`, filter: `blur(${f.blur}px) brightness(${f.bright}%) saturate(${f.sat}%) hue-rotate(${f.hue}deg) sepia(${f.sepia}%)`});
+        const shade = el('div', 'shade');
+        shade.style.background = `radial-gradient(ellipse at center, transparent ${100 - f.vig}%, rgba(0,0,0,${f.vig / 100}) 100%), ${rgba(f.tint, f.ta)}`;
+        root.prepend(bg, shade);
+      }
       music(node.music, node.restart);
       const items = (node.items || []).filter(t => img(story.objects[t.obj]?.img));
       const who = story.chars[forced || node.char]; forced = null;
-      if (who && img(who.img)) { const e = el('img', 'char'); e.src = img(who.img); e.alt = who.name; Object.assign(e.style, {left: who.x + '%', bottom: who.y + '%', height: who.h + '%'}); e.art = {id: 'char', obj: who}; root.append(e); }
+      const shot = who && img(who.faces?.[node.face]?.img || who.img);
+      if (shot) { const e = prev?.getAttribute('src') === shot ? prev : el('img', 'char'); if (e !== prev) e.src = shot; e.className = 'char'; e.style.translate = e.style.scale = ''; e.alt = who.name; Object.assign(e.style, {left: who.x + '%', bottom: who.y + '%', height: who.h + '%'}); e.art = {id: 'char', obj: who}; root.append(e); }
       const box = el('div', 'dialog'), p = mark(el('p'), node, 'text');
       if (node.speaker) box.append(mark(place(el('strong', 'speaker', node.speaker), 'name'), node, 'speaker'));
       box.append(p); root.append(place(box, 'dialog'));
@@ -206,10 +260,10 @@ const Game = (() => {
       items.forEach(t => {
         const o = story.objects[t.obj], b = btn('', () => {
           const light = el('div', 'light'), pic = el('img'); pic.src = img(o.img); pic.alt = o.name;
-          light.append(pic); btn('✕', () => light.remove(), 'close', null, light).ariaLabel = '關閉'; root.append(light);
+          light.append(pic); if (t.desc) light.append(mark(el('p', 'note', t.desc), t, 'desc')); btn('✕', () => light.remove(), 'close', null, light).ariaLabel = '關閉'; root.append(light);
         }, 'item');
         const pic = el('img'); pic.src = img(o.img); pic.alt = o.name; b.append(pic);
-        Object.assign(b.style, {left: t.x + '%', top: t.y + '%', width: t.w + '%'}); b.art = {id: 'item' + node.items.indexOf(t), obj: t};
+        Object.assign(b.style, {left: t.x + '%', top: t.y + '%', width: t.w + '%'}); b.art = {id: 'item' + node.items.indexOf(t), obj: t}; b.classList.add(t.locked ? 'locked' : 'hot'); if (t.locked) { b.onclick = null; b.tabIndex = -1; }
       });
       const options = () => {
         const list = place(el('div', 'choices'), 'choices'); root.append(list);
@@ -224,7 +278,7 @@ const Game = (() => {
         const leave = () => { stage.remove(); if (!node.choices.length && node.next) play(i, node.next); else options(); };
         const step = () => {
           stage.textContent = '';
-          const b = node.puzzle[k++];
+          let b = node.puzzle[k++]; while (b?.t === 'cube') b = node.puzzle[k++];
           if (!b) return leave();
           if (b.t === 'skip') { skip = true; return step(); }
           if (b.t === 'goto') return c.nodes[b.to] ? play(i, b.to) : step();
@@ -234,26 +288,38 @@ const Game = (() => {
         };
         step();
       };
-      history.push({who: node.speaker, text: node.text});
-      const chars = Array.from(node.text); let n = 0, done = false;
+      history.push({who: node.speaker, text: plain(node.text)});
+      const chars = rich(node.text);
+      if (node.anim === 'shake') { root.classList.remove('a-shake'); void root.offsetWidth; root.classList.add('a-shake'); } else root.classList.remove('a-shake');
+      if (['black', 'white'].includes(node.anim)) root.append(el('div', 'veil ' + node.anim));
+      if (['out', 'in'].includes(node.anim)) root.querySelector('.char')?.classList.add('a-' + node.anim); let n = 0, done = false;
+      const diamond = () => {
+        if (box.querySelector('.more')) return;
+        const m = place(el('span', 'more', '◆'), 'more'), pic = img(story.ui.more);
+        if (pic) { const i = el('img'); i.src = pic; i.alt = ''; m.textContent = ''; m.append(i); }
+        if (story.moreColor) m.style.color = story.moreColor;
+        box.append(m);
+      };
       const finish = () => {
-        done = true; clearInterval(timer); p.textContent = node.text;
-        if (node.puzzle?.length) { if (node.text && !jump) box.append(el('span', 'more', '◆')); else { jump = false; startPuzzle(); } return; }
+        if (at?.more) diamond();
+        if (at?.log && !root.querySelector('.log')) showLog();
+        done = true; clearInterval(timer); p.replaceChildren(...chars.map(glyph));
+        if (node.puzzle?.length) { if (node.text && !jump) diamond(); else { jump = false; startPuzzle(); } return; }
         if (!node.choices.length && node.next) {
-          if (items.length) tbtn('next', () => play(i, node.next), 'choice go', null, box); else box.append(el('span', 'more', '◆'));
+          if (items.some(t => !t.locked)) tbtn('next', () => play(i, node.next), 'choice go', null, box); else diamond();
           return;
         }
         options();
       };
       root.onclick = e => {
         if (e.target.closest('button, .light, .stage')) return;
-        if (!done) finish(); else if (node.puzzle?.length) startPuzzle(); else if (!items.length && !node.choices.length && node.next) play(i, node.next);
+        if (!done) finish(); else if (node.puzzle?.length) startPuzzle(); else if (!items.some(t => !t.locked) && !node.choices.length && node.next) play(i, node.next);
       };
       if (instant || matchMedia('(prefers-reduced-motion: reduce)').matches) { instant = false; return finish(); }
-      timer = setInterval(() => { p.textContent = chars.slice(0, ++n).join(''); if (n >= chars.length) finish(); }, 1000 / set.speed);
+      timer = setInterval(() => { if (chars[n]) p.append(glyph(chars[n], n)); n++; if (n >= chars.length) finish(); }, 1000 / set.speed);
     }
     if (!at) home(); else ({chapters, settings, help}[at.screen] || (() => play(at.chapter, at.node)))();
     return () => { clearInterval(timer); audio.pause(); };
   }
-  return {start, upgrade};
+  return {start, upgrade, plain};
 })();
