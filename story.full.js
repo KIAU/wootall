@@ -2,6 +2,182 @@ window.FULL = {
   "title": "梧高文字遊戲區",
   "chapters": [
     {
+      "title": "測試用",
+      "desc": "",
+      "locked": false,
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "text": "咪咪咩咩",
+          "choices": [],
+          "items": [],
+          "bx": 20,
+          "by": 20,
+          "speaker": "杏鮑菇",
+          "char": "xmy8unx68551",
+          "scene": "xmy7ayzsj534",
+          "next": "n2",
+          "anim": "black"
+        },
+        "n2": {
+          "choices": [],
+          "text": "⟦100,#ffffff,wave|測試測試⟧",
+          "bx": 17.208333015441895,
+          "by": 160.4999771118164,
+          "items": [],
+          "char": "xmy8unx68551",
+          "speaker": "杏鮑菇",
+          "next": "n3"
+        },
+        "n3": {
+          "choices": [],
+          "text": "⟦90,#ffffff,shake|不確定這樣效果好不好⟧",
+          "next": "n4",
+          "items": [],
+          "bx": 13.333343505859375,
+          "by": 299.33331298828125,
+          "char": "xmy8unx68551",
+          "speaker": "杏鮑菇",
+          "anim": ""
+        },
+        "n4": {
+          "choices": [],
+          "text": "⟦130,#ff3300,glow|但⟧⟦130,#ff9500,glow|算⟧⟦130,#ffea00,glow|ㄌ⟧⟦130,#73ff00,glow|反⟧⟦130,#00ffbf,glow|正⟧⟦130,#00ccff,glow|是⟧⟦130,#0055ff,glow|做⟧⟦130,#4c00ff,glow|開⟧⟦130,#c800ff,glow|心⟧⟦130,#ff00bb,glow|的⟧",
+          "next": "n5",
+          "items": [],
+          "bx": 14,
+          "by": 424.66668701171875,
+          "speaker": "杏鮑菇",
+          "char": "xmy8unx68551",
+          "anim": "out"
+        },
+        "n5": {
+          "choices": [
+            {
+              "label": "好耶",
+              "to": "n6"
+            },
+            {
+              "label": "咩",
+              "to": "n7"
+            }
+          ],
+          "text": "然後測試一下選項",
+          "items": [],
+          "bx": 15.333328247070312,
+          "by": 547.3333129882812,
+          "speaker": "杏鮑菇",
+          "char": "xmy8unx68551",
+          "anim": "in"
+        },
+        "n6": {
+          "choices": [],
+          "text": "耶",
+          "bx": 20,
+          "by": 870,
+          "items": [],
+          "speaker": "杏鮑菇",
+          "char": "xmy8unx68551",
+          "next": "n8",
+          "anim": "white"
+        },
+        "n7": {
+          "choices": [],
+          "text": "呱",
+          "bx": 250,
+          "by": 870,
+          "items": [],
+          "speaker": "杏鮑菇",
+          "char": "xmy8unx68551",
+          "next": "n9",
+          "anim": "shake"
+        },
+        "n8": {
+          "choices": [],
+          "text": "⟦100,#ffffff,wave|應該是不能返回所以得再次閱讀才能看另一個選項⟧",
+          "items": [],
+          "bx": 20,
+          "by": 1040,
+          "speaker": "杏鮑菇",
+          "char": "xmy8unx68551"
+        },
+        "n9": {
+          "choices": [],
+          "text": "喔我其實還有做其他玩法但梧高用不到就是了",
+          "bx": 250,
+          "by": 1040,
+          "items": [],
+          "char": "xmy8unx68551",
+          "speaker": "杏鮑菇",
+          "next": "n11"
+        },
+        "n13": {
+          "choices": [],
+          "text": " yeeeee",
+          "next": "n14",
+          "items": [],
+          "bx": 250.00000762939453,
+          "by": 1312.6666259765625,
+          "puzzle": [
+            {
+              "t": "place",
+              "list": [
+                {
+                  "obj": "xmy7basdt212",
+                  "x": 67,
+                  "y": 5,
+                  "w": 23,
+                  "tx": 14,
+                  "ty": 70
+                }
+              ]
+            }
+          ],
+          "speaker": "杏鮑菇"
+        },
+        "n14": {
+          "choices": [],
+          "text": "大概像這樣但⟦100,#ffffff,bold|太陽春了⟧以後再改",
+          "next": "n15",
+          "items": [],
+          "bx": 250.66668701171875,
+          "by": 1457.3333129882812,
+          "speaker": "杏鮑菇",
+          "char": "xmy8unx68551"
+        },
+        "n15": {
+          "choices": [],
+          "text": "好耶結束",
+          "items": [],
+          "bx": 245.3333282470703,
+          "by": 1615.3332824707031,
+          "speaker": "杏鮑菇",
+          "char": "xmy8unx68551"
+        },
+        "n11": {
+          "choices": [],
+          "text": " 像醬子",
+          "items": [],
+          "bx": 249.33334350585938,
+          "by": 1173.3333129882812,
+          "puzzle": [
+            {
+              "t": "jigsaw",
+              "obj": "xmy7basdt212"
+            }
+          ],
+          "speaker": "杏鮑菇",
+          "char": "",
+          "next": "n13"
+        }
+      },
+      "pos": {
+        "x": 0,
+        "y": 17.3,
+        "s": 100
+      }
+    },
+    {
       "title": "始業式",
       "desc": "",
       "start": "n1",
@@ -175,7 +351,7 @@ window.FULL = {
               "w": 51
             },
             {
-              "obj": "xmy7basdt212",
+              "obj": "xmy9v0p7o343",
               "x": 40,
               "y": 37,
               "w": 51
@@ -194,202 +370,22 @@ window.FULL = {
       },
       "pos": {
         "x": 0,
-        "y": 21,
+        "y": 17.72,
         "s": 100
       },
       "scene": "",
-      "locked": true
-    },
-    {
-      "title": "測試用",
-      "desc": "",
       "locked": false,
-      "start": "n1",
-      "nodes": {
-        "n1": {
-          "text": "咪咪咩咩",
-          "choices": [],
-          "items": [],
-          "bx": 20,
-          "by": 20,
-          "speaker": "杏鮑菇",
-          "char": "xmy8unx68551",
-          "scene": "xmy7ayzsj534",
-          "next": "n2"
-        },
-        "n2": {
-          "choices": [],
-          "text": "⟦130,#ffffff,wave|測試測試⟧",
-          "bx": 17.208333015441895,
-          "by": 160.4999771118164,
-          "items": [],
-          "char": "xmy8unx68551",
-          "speaker": "杏鮑菇",
-          "next": "n3"
-        },
-        "n3": {
-          "choices": [],
-          "text": "不確定這樣效果好不好",
-          "next": "n4",
-          "items": [],
-          "bx": 20,
-          "by": 360,
-          "char": "xmy8unx68551",
-          "speaker": "杏鮑菇",
-          "anim": "shake"
-        },
-        "n4": {
-          "choices": [],
-          "text": "但算ㄌ反正是做開心的",
-          "next": "n5",
-          "items": [],
-          "bx": 20,
-          "by": 530,
-          "speaker": "杏鮑菇",
-          "char": "xmy8unx68551",
-          "anim": "out"
-        },
-        "n5": {
-          "choices": [
-            {
-              "label": "好耶",
-              "to": "n6"
-            },
-            {
-              "label": "咩",
-              "to": "n7"
-            }
-          ],
-          "text": "然後測試一下選項",
-          "items": [],
-          "bx": 20,
-          "by": 700,
-          "speaker": "杏鮑菇",
-          "char": "xmy8unx68551"
-        },
-        "n6": {
-          "choices": [],
-          "text": "耶",
-          "bx": 20,
-          "by": 870,
-          "items": [],
-          "speaker": "杏鮑菇",
-          "char": "xmy8unx68551",
-          "next": "n8"
-        },
-        "n7": {
-          "choices": [],
-          "text": "呱",
-          "bx": 250,
-          "by": 870,
-          "items": [],
-          "speaker": "杏鮑菇",
-          "char": "xmy8unx68551",
-          "next": "n9"
-        },
-        "n8": {
-          "choices": [],
-          "text": "應該是不能返回所以得再次閱讀才能看另一個選項",
-          "items": [],
-          "bx": 20,
-          "by": 1040,
-          "speaker": "杏鮑菇",
-          "char": "xmy8unx68551"
-        },
-        "n9": {
-          "choices": [],
-          "text": "喔我其實還有做其他玩法但梧高用不到就是了",
-          "bx": 250,
-          "by": 1040,
-          "items": [],
-          "char": "xmy8unx68551",
-          "speaker": "杏鮑菇",
-          "next": "n10"
-        },
-        "n10": {
-          "choices": [],
-          "text": "像醬子",
-          "items": [],
-          "bx": 20,
-          "by": 1210,
-          "speaker": "杏鮑菇",
-          "char": "xmy8unx68551",
-          "puzzle": [],
-          "next": "n11"
-        },
-        "n12": {
-          "choices": [],
-          "text": "yeeeee",
-          "next": "n13",
-          "items": [],
-          "bx": 20,
-          "by": 1550,
-          "speaker": "杏鮑菇",
-          "char": "xmy8unx68551"
-        },
-        "n13": {
-          "choices": [],
-          "text": " ",
-          "next": "n14",
-          "items": [],
-          "bx": 20,
-          "by": 1720,
-          "puzzle": [
-            {
-              "t": "place",
-              "list": [
-                {
-                  "obj": "xmy7basdt212",
-                  "x": 67,
-                  "y": 5,
-                  "w": 23,
-                  "tx": 14,
-                  "ty": 70
-                }
-              ]
-            }
-          ]
-        },
-        "n14": {
-          "choices": [],
-          "text": "大概像這樣但太陽春了以後再改",
-          "next": "n15",
-          "items": [],
-          "bx": 20,
-          "by": 1890,
-          "speaker": "杏鮑菇",
-          "char": "xmy8unx68551"
-        },
-        "n15": {
-          "choices": [],
-          "text": "好耶結束",
-          "items": [],
-          "bx": 20,
-          "by": 2060,
-          "speaker": "杏鮑菇",
-          "char": "xmy8unx68551"
-        },
-        "n11": {
-          "choices": [],
-          "text": " ",
-          "next": "n12",
-          "items": [],
-          "bx": 20,
-          "by": 1380,
-          "puzzle": [
-            {
-              "t": "jigsaw",
-              "obj": "xmy7basdt212"
-            }
-          ]
-        }
-      }
+      "hidden": false
     }
   ],
   "objects": {
     "xmy7basdt212": {
       "name": "餐盒",
       "img": "imy7bawgo826"
+    },
+    "xmy9v0p7o343": {
+      "name": "新物件",
+      "img": "imy9v0v1k946"
     }
   },
   "music": {},
@@ -401,7 +397,8 @@ window.FULL = {
     "imy7b3kty299": "assets/amy7b3kty992.webp",
     "imy7b597z998": "assets/amy7b597z465.webp",
     "imy7bawgo826": "assets/amy7bawgo974.webp",
-    "imy8uookx437": "assets/amy8uookx145.webp"
+    "imy8uookx437": "assets/amy8uookx145.webp",
+    "imy9v0v1k946": "assets/amy9v0v1k674.webp"
   },
   "ui": {
     "bg": "imy7anolk256",
@@ -434,108 +431,129 @@ window.FULL = {
     "box": {
       "c1": "#000000",
       "c2": "#000000",
-      "a": 56,
-      "angle": 322,
+      "a": 50,
+      "angle": 0,
       "r": 0,
       "tc": "#ffffff",
       "bottom": 14,
       "width": 100,
       "wd": 0,
-      "ht": 0,
+      "ht": 204,
       "bw": 0,
-      "bc": "#ffffff",
-      "fz": 100
+      "bc": "#000000",
+      "fz": 100,
+      "blur": 10,
+      "shadow": 0,
+      "shape": ""
     },
     "name": {
       "c1": "#000000",
       "c2": "#000000",
-      "a": 68,
-      "angle": 322,
+      "a": 70,
+      "angle": 0,
       "r": 0,
       "tc": "#ffffff",
       "x": 0,
       "wd": 0,
       "ht": 0,
       "bw": 0,
-      "bc": "#ffffff",
-      "fz": 100
+      "bc": "#000000",
+      "fz": 100,
+      "blur": 10,
+      "shadow": 0,
+      "shape": ""
     },
     "choice": {
       "c1": "#000000",
       "c2": "#000000",
-      "a": 56,
-      "angle": 322,
-      "r": 0,
+      "a": 60,
+      "angle": 0,
+      "r": 10,
       "tc": "#ffffff",
       "top": 30,
       "width": 84,
-      "wd": 0,
-      "ht": 0,
-      "bw": 0,
-      "bc": "#ffffff",
+      "wd": 284,
+      "ht": 61,
+      "bw": 2,
+      "bc": "#000000",
       "fz": 100,
-      "gap": 10
+      "gap": 20,
+      "blur": 10,
+      "shadow": 0,
+      "shape": ""
     },
     "menu": {
       "c1": "#000000",
       "c2": "#000000",
-      "a": 56,
-      "angle": 322,
-      "r": 0,
+      "a": 60,
+      "angle": 0,
+      "r": 10,
       "tc": "#ffffff",
       "top": 20,
       "width": 100,
-      "wd": 0,
+      "wd": 200,
       "ht": 0,
-      "bw": 0,
-      "bc": "#ffffff",
+      "bw": 2,
+      "bc": "#000000",
       "fz": 100,
-      "gap": 12
+      "gap": 14,
+      "blur": 10,
+      "shadow": 0,
+      "shape": ""
     },
     "back": {
       "c1": "#000000",
       "c2": "#000000",
       "a": 0,
-      "angle": 322,
-      "r": 0,
-      "tc": "#000000",
-      "wd": 0,
-      "ht": 0,
-      "bw": 0,
-      "bc": "#ffffff",
-      "fz": 170
-    },
-    "panel": {
-      "c1": "#000000",
-      "c2": "#000000",
-      "a": 56,
-      "angle": 322,
-      "r": 0,
+      "angle": 0,
+      "r": 10,
       "tc": "#ffffff",
       "wd": 0,
       "ht": 0,
       "bw": 0,
-      "bc": "#ffffff",
-      "fz": 100
+      "bc": "#000000",
+      "fz": 170,
+      "blur": 0,
+      "shadow": 0,
+      "shape": ""
+    },
+    "panel": {
+      "c1": "#000000",
+      "c2": "#000000",
+      "a": 60,
+      "angle": 0,
+      "r": 10,
+      "tc": "#ffffff",
+      "wd": 0,
+      "ht": 0,
+      "bw": 2,
+      "bc": "#000000",
+      "fz": 100,
+      "blur": 0,
+      "shadow": 0,
+      "shape": ""
     },
     "slider": {
-      "track": "#787878",
+      "track": "#ffffff",
       "thumb": "#ffffff",
-      "h": 14,
-      "size": 13
+      "h": 2,
+      "size": 14
     },
     "history": {
       "wd": 0,
       "ht": 0,
       "bw": 0,
-      "bc": "#ffffff",
+      "bc": "#000000",
       "fz": 85,
       "c1": "#000000",
       "c2": "#000000",
-      "a": 60,
-      "angle": 90,
-      "r": 8,
-      "tc": "#ffffff"
+      "a": 0,
+      "angle": 0,
+      "r": 10,
+      "tc": "#ffffff",
+      "blur": 0,
+      "shadow": 0,
+      "shape": ""
     },
     "log": {
       "wd": 0,
@@ -543,18 +561,21 @@ window.FULL = {
       "bw": 0,
       "bc": "#ffffff",
       "fz": 100,
-      "c1": "#10142a",
-      "c2": "#10142a",
-      "a": 96,
+      "c1": "#000000",
+      "c2": "#000000",
+      "a": 70,
       "angle": 180,
       "r": 0,
       "tc": "#ffffff",
-      "nc": "#ffc45c"
+      "nc": "#ffffff",
+      "blur": 10,
+      "shadow": 0,
+      "shape": ""
     },
     "list": {
-      "gap": 12,
-      "width": 100,
-      "tall": 52,
+      "gap": 26,
+      "width": 65,
+      "tall": 59,
       "x": 0
     },
     "title": {
@@ -568,58 +589,65 @@ window.FULL = {
       "a": 0,
       "angle": 90,
       "r": 8,
-      "tc": "#ffffff"
+      "tc": "#ffffff",
+      "blur": 0,
+      "shadow": 0,
+      "shape": ""
     },
     "key": {
       "wd": 0,
       "ht": 0,
-      "bw": 0,
-      "bc": "#ffffff",
+      "bw": 2,
+      "bc": "#000000",
       "fz": 100,
-      "c1": "#1c2340",
-      "c2": "#3b4580",
-      "a": 88,
-      "angle": 90,
-      "r": 24,
-      "tc": "#ffffff"
+      "c1": "#000000",
+      "c2": "#000000",
+      "a": 60,
+      "angle": 0,
+      "r": 10,
+      "tc": "#ffffff",
+      "blur": 0,
+      "shadow": 0,
+      "shape": ""
     },
     "note": {
       "wd": 0,
       "ht": 0,
-      "bw": 0,
-      "bc": "#ffffff",
+      "bw": 2,
+      "bc": "#000000",
       "fz": 100,
       "c1": "#000000",
       "c2": "#000000",
-      "a": 65,
-      "angle": 90,
-      "r": 8,
-      "tc": "#ffffff"
+      "a": 60,
+      "angle": 0,
+      "r": 10,
+      "tc": "#ffffff",
+      "blur": 0,
+      "shadow": 0,
+      "shape": ""
     },
     "close": {
       "wd": 0,
       "ht": 0,
       "bw": 0,
-      "bc": "#ffffff",
+      "bc": "#000000",
       "fz": 100,
-      "c1": "#ffffff",
-      "c2": "#ffffff",
-      "a": 100,
-      "angle": 90,
-      "r": 40,
-      "tc": "#000000"
+      "c1": "#000000",
+      "c2": "#000000",
+      "a": 0,
+      "angle": 0,
+      "r": 10,
+      "tc": "#ffffff",
+      "blur": 0,
+      "shadow": 0,
+      "shape": ""
     }
   },
   "pos": {
     "title": {
-      "x": -2,
-      "y": 7,
-      "s": 129
-    },
-    "back": {
       "x": 0,
-      "y": 0,
-      "s": 100
+      "y": 16.76,
+      "s": 129
     },
     "name": {
       "x": 0,
@@ -628,27 +656,47 @@ window.FULL = {
     },
     "panel": {
       "x": 0,
-      "y": 13,
+      "y": 20.62,
       "s": 103
     },
     "helpPanel": {
       "x": 0,
-      "y": 14,
+      "y": 20.58,
       "s": 100
     },
     "help": {
       "x": 0,
-      "y": 14,
+      "y": 18.09,
       "s": 100
     },
     "settings": {
       "x": 0,
-      "y": 13,
+      "y": 17.09,
       "s": 100
     },
     "start": {
       "x": 0,
-      "y": 12,
+      "y": 16.09,
+      "s": 100
+    },
+    "dialog": {
+      "x": 0,
+      "y": 4.35,
+      "s": 100
+    },
+    "more": {
+      "x": -1.8,
+      "y": -0.31,
+      "s": 100
+    },
+    "history": {
+      "x": 1.71,
+      "y": 29.76,
+      "s": 100
+    },
+    "pboard": {
+      "x": 0,
+      "y": 12.74,
       "s": 100
     }
   },
@@ -673,7 +721,8 @@ window.FULL = {
       "x": 46,
       "y": 23,
       "h": 47,
-      "img": "imy8uookx437"
+      "img": "imy8uookx437",
+      "r": 0
     }
   },
   "font": "sans",

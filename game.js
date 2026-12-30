@@ -44,6 +44,13 @@ const Game = (() => {
   const CAP = {menu: 320, choice: 320, back: 56, history: 72, key: 90, close: 44}, dims = {};
   const kind = e => { const id = e.art?.id || ''; return e.matches('.choice') ? 'choice' : e.matches('.key') ? 'key' : e.matches('.close') ? 'close' : id === 'history' || e.matches('.history') ? 'history' : id === 'back' || e.matches('.back') ? 'back' : e.matches('.btn') || /^(start|settings|help|ch\d+)$/.test(id) ? 'menu' : null; };
   DEF.menu.gap = 12; DEF.choice.gap = 10;
+  const BASE = [['dialog', 'translateX(-50%)'], ['choices', 'translateX(-50%)'], ['char', 'translateX(-50%)'], ['speaker', 'translateX(calc(var(--name-x) * -1))']];
+  function turn(e, o) {
+    const base = BASE.find(([c]) => e.classList.contains(c))?.[1] || '';
+    e.style.transform = o && (o.r || o.flipX || o.flipY) ? `${base} rotate(${o.r || 0}deg) scale(${o.flipX ? -1 : 1}, ${o.flipY ? -1 : 1})` : '';
+  }
+  for (const k of GROUPS) DEF[k] = {blur: 0, shadow: 0, shape: '', ...DEF[k]};
+  const SHAPES = {slant: 'polygon(6% 0,100% 0,94% 100%,0 100%)', notch: 'polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)', wave: 'polygon(0 8%,12% 0,27% 8%,45% 0,62% 8%,80% 0,100% 8%,100% 92%,86% 100%,70% 92%,52% 100%,34% 92%,16% 100%,0 92%)', hex: 'polygon(7% 0,93% 0,100% 50%,93% 100%,7% 100%,0 50%)'};
   function upgrade(s) {
     s.texts ||= {}; for (const k in TEXTS) s.texts[k] ??= TEXTS[k];
     s.objects ||= {}; s.music ||= {};
@@ -146,8 +153,14 @@ const Game = (() => {
       for (const [k, t] of Object.entries(story.theme)) for (const [p, v] of Object.entries(t)) if ((p === 'wd' || p === 'ht') && !v) root.style.removeProperty(`--${k}-${p}`); else root.style.setProperty(`--${k}-${p}`, ['r', 'h', 'size', 'bw', 'gap', 'tall', 'wd', 'ht'].includes(p) ? v + 'px' : ['top', 'bottom', 'width', 'height', 'x'].includes(p) ? v + '%' : v);
       for (const k of ['box', 'name', 'choice', 'menu', 'back', 'panel', 'history', 'log', 'title', 'key', 'note', 'close']) { const t = story.theme[k]; root.style.setProperty(`--${k}-fill`, `linear-gradient(${t.angle}deg,${rgba(t.c1, t.a)},${rgba(t.c2, t.a)})`); }
     }
-    const place = (e, key, p = story.pos[key]) => { if (key) e.art = {id: key}; if (p) { e.style.translate = `${p.x}cqw ${p.y}cqh`; e.style.scale = p.s / 100; } return e; };
+    const place = (e, key, p = story.pos[key]) => { turn(e, p); if (key) e.art = {id: key}; if (p) { e.style.translate = `${p.x}cqw ${p.y}cqh`; e.style.scale = p.s / 100; } return e; };
     let instant = at?.instant, forced = at?.char, jump = at?.puzzle;
+    function effects() {
+      for (const k of GROUPS) {
+        const t = story.theme[k], put = (n, v) => v ? root.style.setProperty(`--${k}-${n}`, v) : root.style.removeProperty(`--${k}-${n}`);
+        put('bf', t.blur > 0 && `blur(${t.blur}px)`); put('sh', t.shadow > 0 && `0 ${t.shadow / 3}px ${t.shadow}px rgba(0,0,0,.45)`); put('clip', SHAPES[t.shape]);
+      }
+    }
     function pictures() {
       for (const k of [...GROUPS, 'slider']) { const src = img(story.ui['img_' + k]); if (src) root.style.setProperty(`--${k}-img`, `url("${src}")`); else root.style.removeProperty(`--${k}-img`); }
     }
@@ -170,7 +183,7 @@ const Game = (() => {
     function screen(heading, playing) {
       clearInterval(timer); root.onclick = null; root.textContent = ''; root.scrollTop = 0; if (!playing) { root.style.display = 'none'; void root.offsetHeight; root.style.display = ''; }
       root.classList.toggle('playing', !!playing);
-      theme(); pictures(); root.style.fontFamily = {sans: '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif', serif: '"Noto Serif TC","Songti TC",PMingLiU,serif', kai: '"Kaiti TC",BiauKai,DFKai-SB,serif'}[story.font]; root.style.setProperty('--fs', set.size + 'px');
+      theme(); pictures(); effects(); root.style.fontFamily = {sans: '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif', serif: '"Noto Serif TC","Songti TC",PMingLiU,serif', kai: '"Kaiti TC",BiauKai,DFKai-SB,serif'}[story.font]; root.style.setProperty('--fs', set.size + 'px');
       if (!playing) { history = []; scene = null; background(story.ui.bg); root.append(mark(place(el('h1', '', heading), 'title'), story, 'title')); }
     }
     function btn(text, fn, cls = 'btn', picture, parent = root) {
@@ -230,7 +243,11 @@ const Game = (() => {
       root.append(log); list.scrollTop = list.scrollHeight;
     }
     function play(i, id) {
-      const c = story.chapters[i], node = c.nodes[id];
+      const c = story.chapters[i]; let node = c.nodes[id];
+      if (at?.demo && node) {
+        if (at.puzzle) node = {...node, text: '', choices: [], puzzle: node.puzzle?.length ? node.puzzle : [{t: 'keypad', code: '1234', hint: '提示文字（排版示意）'}]};
+        else node = {...node, puzzle: [], choices: node.choices.length ? node.choices : [{label: '選項示意一'}, {label: '選項示意二'}]};
+      }
       const prev = root.querySelector('.char');
       const prevBg = root.querySelector('.bg');
       screen('', true); back(home);
@@ -243,16 +260,18 @@ const Game = (() => {
         const f = {zoom: 100, x: 0, y: 0, blur: 0, bright: 100, sat: 100, hue: 0, sepia: 0, vig: 0, tint: '#000000', ta: 0, ...set_.fx};
         const bg = prevBg || el('div', 'bg'), url_ = `url("${img(set_.img)}")`;
         if (bg.dataset.src !== url_) { bg.dataset.src = url_; bg.style.backgroundImage = url_; }
-        Object.assign(bg.style, {transform: `translate(${f.x}%, ${f.y}%) scale(${f.zoom / 100})`, filter: `blur(${f.blur}px) brightness(${f.bright}%) saturate(${f.sat}%) hue-rotate(${f.hue}deg) sepia(${f.sepia}%)`});
+        Object.assign(bg.style, {transform: `translate(${f.x}%, ${f.y}%) scale(${f.zoom / 100 * (f.flipX ? -1 : 1)}, ${f.zoom / 100 * (f.flipY ? -1 : 1)}) rotate(${f.r || 0}deg)`, filter: `blur(${f.blur}px) brightness(${f.bright}%) saturate(${f.sat}%) hue-rotate(${f.hue}deg) sepia(${f.sepia}%)`});
         const shade = el('div', 'shade');
         shade.style.background = `radial-gradient(ellipse at center, transparent ${100 - f.vig}%, rgba(0,0,0,${f.vig / 100}) 100%), ${rgba(f.tint, f.ta)}`;
-        root.prepend(bg, shade);
+        const top = el('div', 'shade pat ' + (f.pattern === 'grain' ? 'grain' : ''));
+        top.style.setProperty('--ps', (f.psize || 24) + 'px'); top.style.opacity = f.pattern === 'grain' ? (f.pa ?? 40) / 100 : 1;
+        root.prepend(bg, shade, top);
       }
       music(node.music, node.restart);
       const items = (node.items || []).filter(t => img(story.objects[t.obj]?.img));
       const who = story.chars[forced || node.char]; forced = null;
       const shot = who && img(who.faces?.[node.face]?.img || who.img);
-      if (shot) { const e = prev?.getAttribute('src') === shot ? prev : el('img', 'char'); if (e !== prev) e.src = shot; e.className = 'char'; e.style.translate = e.style.scale = ''; e.alt = who.name; Object.assign(e.style, {left: who.x + '%', bottom: who.y + '%', height: who.h + '%'}); e.art = {id: 'char', obj: who}; root.append(e); }
+      if (shot) { const e = prev?.getAttribute('src') === shot ? prev : el('img', 'char'); if (e !== prev) e.src = shot; e.className = 'char'; turn(e, who); e.style.translate = e.style.scale = ''; e.alt = who.name; Object.assign(e.style, {left: who.x + '%', bottom: who.y + '%', height: who.h + '%'}); e.art = {id: 'char', obj: who}; root.append(e); }
       const box = el('div', 'dialog'), p = mark(el('p'), node, 'text');
       if (node.speaker) box.append(mark(place(el('strong', 'speaker', node.speaker), 'name'), node, 'speaker'));
       box.append(p); root.append(place(box, 'dialog'));
@@ -263,7 +282,7 @@ const Game = (() => {
           light.append(pic); if (t.desc) light.append(mark(el('p', 'note', t.desc), t, 'desc')); btn('✕', () => light.remove(), 'close', null, light).ariaLabel = '關閉'; root.append(light);
         }, 'item');
         const pic = el('img'); pic.src = img(o.img); pic.alt = o.name; b.append(pic);
-        Object.assign(b.style, {left: t.x + '%', top: t.y + '%', width: t.w + '%'}); b.art = {id: 'item' + node.items.indexOf(t), obj: t}; b.classList.add(t.locked ? 'locked' : 'hot'); if (t.locked) { b.onclick = null; b.tabIndex = -1; }
+        Object.assign(b.style, {left: t.x + '%', top: t.y + '%', width: t.w + '%'}); turn(b, t); if (t.frost) { b.classList.add('frost'); b.style.setProperty('--frost', t.frost + 'px'); } b.art = {id: 'item' + node.items.indexOf(t), obj: t}; b.classList.add(t.locked ? 'locked' : 'hot'); if (t.locked) { b.onclick = null; b.tabIndex = -1; }
       });
       const options = () => {
         const list = place(el('div', 'choices'), 'choices'); root.append(list);
@@ -284,6 +303,7 @@ const Game = (() => {
           if (b.t === 'goto') return c.nodes[b.to] ? play(i, b.to) : step();
           if (b.t === 'say') { stage.append(mark(el('p', 'note', b.text || ''), b, 'text')); tbtn('next', step, 'choice', null, stage); return; }
           puzzle(stage, b, b.t === 'cube' ? step : () => { stage.textContent = ''; stage.append(mark(el('p', 'note', b.win || tx.win), b.win ? b : tx, 'win')); tbtn('next', step, 'choice', null, stage); }, object, btn, tx);
+          for (const [q, key] of [['.note', 'pnote'], ['.code', 'pcode'], ['.pad, .board, .field, .row3', 'pboard']]) { const e = stage.querySelector(q); if (e) place(e, key); }
           if (skip) tbtn('skip', step, 'choice', null, stage);
         };
         step();

@@ -2,23 +2,6 @@ window.STORY = {
   "title": "梧高文字遊戲區",
   "chapters": [
     {
-      "title": "始業式",
-      "desc": "",
-      "start": "n1",
-      "nodes": {
-        "n1": {
-          "text": "",
-          "choices": []
-        }
-      },
-      "pos": {
-        "x": 0,
-        "y": 21,
-        "s": 100
-      },
-      "locked": true
-    },
-    {
       "title": "測試用",
       "desc": "",
       "locked": false,
@@ -33,11 +16,12 @@ window.STORY = {
           "speaker": "杏鮑菇",
           "char": "xmy8unx68551",
           "scene": "xmy7ayzsj534",
-          "next": "n2"
+          "next": "n2",
+          "anim": "black"
         },
         "n2": {
           "choices": [],
-          "text": "⟦130,#ffffff,wave|測試測試⟧",
+          "text": "⟦100,#ffffff,wave|測試測試⟧",
           "bx": 17.208333015441895,
           "by": 160.4999771118164,
           "items": [],
@@ -47,22 +31,22 @@ window.STORY = {
         },
         "n3": {
           "choices": [],
-          "text": "不確定這樣效果好不好",
+          "text": "⟦90,#ffffff,shake|不確定這樣效果好不好⟧",
           "next": "n4",
           "items": [],
-          "bx": 20,
-          "by": 360,
+          "bx": 13.333343505859375,
+          "by": 299.33331298828125,
           "char": "xmy8unx68551",
           "speaker": "杏鮑菇",
-          "anim": "shake"
+          "anim": ""
         },
         "n4": {
           "choices": [],
-          "text": "但算ㄌ反正是做開心的",
+          "text": "⟦130,#ff3300,glow|但⟧⟦130,#ff9500,glow|算⟧⟦130,#ffea00,glow|ㄌ⟧⟦130,#73ff00,glow|反⟧⟦130,#00ffbf,glow|正⟧⟦130,#00ccff,glow|是⟧⟦130,#0055ff,glow|做⟧⟦130,#4c00ff,glow|開⟧⟦130,#c800ff,glow|心⟧⟦130,#ff00bb,glow|的⟧",
           "next": "n5",
           "items": [],
-          "bx": 20,
-          "by": 530,
+          "bx": 14,
+          "by": 424.66668701171875,
           "speaker": "杏鮑菇",
           "char": "xmy8unx68551",
           "anim": "out"
@@ -80,10 +64,11 @@ window.STORY = {
           ],
           "text": "然後測試一下選項",
           "items": [],
-          "bx": 20,
-          "by": 700,
+          "bx": 15.333328247070312,
+          "by": 547.3333129882812,
           "speaker": "杏鮑菇",
-          "char": "xmy8unx68551"
+          "char": "xmy8unx68551",
+          "anim": "in"
         },
         "n6": {
           "choices": [],
@@ -93,7 +78,8 @@ window.STORY = {
           "items": [],
           "speaker": "杏鮑菇",
           "char": "xmy8unx68551",
-          "next": "n8"
+          "next": "n8",
+          "anim": "white"
         },
         "n7": {
           "choices": [],
@@ -103,11 +89,12 @@ window.STORY = {
           "items": [],
           "speaker": "杏鮑菇",
           "char": "xmy8unx68551",
-          "next": "n9"
+          "next": "n9",
+          "anim": "shake"
         },
         "n8": {
           "choices": [],
-          "text": "應該是不能返回所以得再次閱讀才能看另一個選項",
+          "text": "⟦100,#ffffff,wave|應該是不能返回所以得再次閱讀才能看另一個選項⟧",
           "items": [],
           "bx": 20,
           "by": 1040,
@@ -122,36 +109,15 @@ window.STORY = {
           "items": [],
           "char": "xmy8unx68551",
           "speaker": "杏鮑菇",
-          "next": "n10"
-        },
-        "n10": {
-          "choices": [],
-          "text": "像醬子",
-          "items": [],
-          "bx": 20,
-          "by": 1210,
-          "speaker": "杏鮑菇",
-          "char": "xmy8unx68551",
-          "puzzle": [],
           "next": "n11"
-        },
-        "n12": {
-          "choices": [],
-          "text": "yeeeee",
-          "next": "n13",
-          "items": [],
-          "bx": 20,
-          "by": 1550,
-          "speaker": "杏鮑菇",
-          "char": "xmy8unx68551"
         },
         "n13": {
           "choices": [],
-          "text": " ",
+          "text": " yeeeee",
           "next": "n14",
           "items": [],
-          "bx": 20,
-          "by": 1720,
+          "bx": 250.00000762939453,
+          "by": 1312.6666259765625,
           "puzzle": [
             {
               "t": "place",
@@ -166,15 +132,16 @@ window.STORY = {
                 }
               ]
             }
-          ]
+          ],
+          "speaker": "杏鮑菇"
         },
         "n14": {
           "choices": [],
-          "text": "大概像這樣但太陽春了以後再改",
+          "text": "大概像這樣但⟦100,#ffffff,bold|太陽春了⟧以後再改",
           "next": "n15",
           "items": [],
-          "bx": 20,
-          "by": 1890,
+          "bx": 250.66668701171875,
+          "by": 1457.3333129882812,
           "speaker": "杏鮑菇",
           "char": "xmy8unx68551"
         },
@@ -182,32 +149,243 @@ window.STORY = {
           "choices": [],
           "text": "好耶結束",
           "items": [],
-          "bx": 20,
-          "by": 2060,
+          "bx": 245.3333282470703,
+          "by": 1615.3332824707031,
           "speaker": "杏鮑菇",
           "char": "xmy8unx68551"
         },
         "n11": {
           "choices": [],
-          "text": " ",
-          "next": "n12",
+          "text": " 像醬子",
           "items": [],
-          "bx": 20,
-          "by": 1380,
+          "bx": 249.33334350585938,
+          "by": 1173.3333129882812,
           "puzzle": [
             {
               "t": "jigsaw",
               "obj": "xmy7basdt212"
             }
-          ]
+          ],
+          "speaker": "杏鮑菇",
+          "char": "",
+          "next": "n13"
         }
+      },
+      "pos": {
+        "x": 0,
+        "y": 17.3,
+        "s": 100
       }
+    },
+    {
+      "title": "始業式",
+      "desc": "",
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "text": "沃，終於開學了嗎⋯⋯",
+          "choices": [],
+          "items": [],
+          "scene": "xmy7ayzsj534",
+          "speaker": "你",
+          "next": "n2",
+          "bx": 20,
+          "by": 20
+        },
+        "n2": {
+          "choices": [],
+          "text": "你和全校同學們站在操場上聽著始業式，海風毫不留情地打在你的臉上，呼嘯的風聲有點模糊掉前方司令台的校長廣播。",
+          "next": "n3",
+          "items": [],
+          "bx": 20,
+          "by": 190
+        },
+        "n3": {
+          "choices": [],
+          "text": "各位同學，大家早安。今天的始業式齁，校長還是老話一句，給校長三分鐘。",
+          "next": "n4",
+          "items": [],
+          "speaker": "校長",
+          "char": "xmy7b3cdf540",
+          "bx": 20,
+          "by": 360
+        },
+        "n4": {
+          "choices": [],
+          "text": "（校長怎麼長得這麼潦草？）",
+          "next": "n5",
+          "items": [],
+          "speaker": "你",
+          "bx": 20,
+          "by": 530
+        },
+        "n5": {
+          "choices": [],
+          "text": "X北，校長怎麼還是長這副鬼樣子？",
+          "next": "n6",
+          "items": [],
+          "speaker": "陳窈翊",
+          "char": "xmy7b4zgt303",
+          "bx": 20,
+          "by": 700
+        },
+        "n6": {
+          "choices": [],
+          "text": "（⋯⋯？？）",
+          "next": "n7",
+          "items": [],
+          "speaker": "你",
+          "bx": 20,
+          "by": 870
+        },
+        "n7": {
+          "choices": [],
+          "text": "同學們，很多時候，我們以為自己在逃避開學，卻不知道正是開學，在悄悄塑造著更好的我們。",
+          "next": "n8",
+          "items": [],
+          "speaker": "校長",
+          "char": "xmy7b3cdf540",
+          "bx": 20,
+          "by": 1040
+        },
+        "n8": {
+          "choices": [],
+          "text": "開學不是一個問題，它是一份禮物……只是這個包裝，可能稍微粗糙了一點，像石門的風一樣，吹到讓人認不出來。",
+          "next": "n9",
+          "items": [],
+          "speaker": "校長",
+          "char": "xmy7b3cdf540",
+          "bx": 20,
+          "by": 1210
+        },
+        "n9": {
+          "choices": [],
+          "text": "生命中遇到開學的那一刻，也許你還不明白它的意義。但校長我也是經過了深思熟慮，在每個日日夜夜思考這個問題。學會與開學共處，是我們這一生最值得修練的功課之一。\n同學們，開學從來不是問題本身，而是我們看待它的方式，決定了它對我們生命的意義。當你真正接納開學，你會發現，那些曾讓你痛苦的、讓你早起的、讓你不想通勤的，其實……都是讓你成長的養分。\n所以齁，各位同學，帶著這些問題，我們來審視一下開學。更深地想想，那些因開學而生的眼淚——每一滴，都是靈魂在清洗自己、重新出發的儀式。我們要思考清楚，開學，到底是一種怎麼樣的存在？\n同學們，開學不是終點，而是一個讓你停下來、轉個彎、看見不同風景的契機。也許你現在還看不到開學的意義，但請相信，時間會給你答案，而那答案，一定比你想像的更加美好。",
+          "next": "n10",
+          "items": [],
+          "speaker": "校長",
+          "char": "xmy7b3cdf540",
+          "bx": 20,
+          "by": 1380
+        },
+        "n10": {
+          "choices": [],
+          "text": "最後，校長願你們在開學之後，仍然相信美好，仍然勇敢前行，仍然是那個——值得被愛的自己。謝謝大家！",
+          "next": "n11",
+          "items": [],
+          "speaker": "校長",
+          "char": "xmy7b3cdf540",
+          "bx": 20,
+          "by": 1550
+        },
+        "n11": {
+          "choices": [],
+          "text": "（一陣沒有靈魂的熱烈鼓掌）",
+          "next": "n12",
+          "items": [],
+          "speaker": "全校",
+          "bx": 20,
+          "by": 1720
+        },
+        "n12": {
+          "choices": [],
+          "text": "繼校長之後，各處室主任陸續上台宣導演講，不知過了多久，最後終於輪到家長會長上台致詞。",
+          "next": "n13",
+          "items": [],
+          "bx": 20,
+          "by": 1890
+        },
+        "n13": {
+          "choices": [],
+          "text": "各位同學，大家好。\n開學辛苦了，同學們加油！",
+          "next": "n14",
+          "items": [],
+          "speaker": "家長會長",
+          "bx": 20,
+          "by": 2060
+        },
+        "n14": {
+          "choices": [],
+          "text": "（鞠躬）（踏著乾淨的皮鞋下台）",
+          "next": "n15",
+          "items": [],
+          "speaker": "家長會長",
+          "bx": 20,
+          "by": 2230
+        },
+        "n15": {
+          "choices": [],
+          "text": "（一陣震耳欲聾的熱烈掌聲）",
+          "next": "n16",
+          "items": [],
+          "speaker": "全校",
+          "bx": 20,
+          "by": 2400
+        },
+        "n16": {
+          "choices": [],
+          "text": "緊接著一陣磅礴的音樂從喇叭中很破地播出，司儀宣布始業式禮成，同學們看起來也陸陸續續地清醒過來了。",
+          "next": "n17",
+          "items": [],
+          "bx": 20,
+          "by": 2570
+        },
+        "n17": {
+          "choices": [],
+          "text": "各位同學，始業式到此結束，午餐餐盒和新課本已經送到請各班教室外面了，請各班導師協助發放。解散！",
+          "next": "n18",
+          "items": [],
+          "speaker": "學務處主任",
+          "bx": 20,
+          "by": 2740
+        },
+        "n18": {
+          "choices": [],
+          "text": "獲得「（不想吃也得拿的）麵包餐盒」和「新課本」！",
+          "next": "n19",
+          "items": [
+            {
+              "obj": "xmy7basdt212",
+              "x": 10,
+              "y": 9,
+              "w": 51
+            },
+            {
+              "obj": "xmy9v0p7o343",
+              "x": 40,
+              "y": 37,
+              "w": 51
+            }
+          ],
+          "bx": 17.333335876464844,
+          "by": 2909.3333435058594
+        },
+        "n19": {
+          "choices": [],
+          "text": " ",
+          "items": [],
+          "bx": 20,
+          "by": 3080
+        }
+      },
+      "pos": {
+        "x": 0,
+        "y": 17.72,
+        "s": 100
+      },
+      "scene": "",
+      "locked": false,
+      "hidden": false
     }
   ],
   "objects": {
     "xmy7basdt212": {
       "name": "餐盒",
       "img": "imy7bawgo826"
+    },
+    "xmy9v0p7o343": {
+      "name": "新物件",
+      "img": "imy9v0v1k946"
     }
   },
   "music": {},
@@ -215,8 +393,11 @@ window.STORY = {
     "imy7anolk256": "assets/amy7anolk896.webp",
     "imy7ao0tc268": "assets/amy7ao0tc716.webp",
     "imy7azky2734": "assets/amy7azky1370.webp",
+    "imy7b3kty299": "assets/amy7b3kty992.webp",
+    "imy7b597z998": "assets/amy7b597z465.webp",
     "imy7bawgo826": "assets/amy7bawgo974.webp",
-    "imy8uookx437": "assets/amy8uookx145.webp"
+    "imy8uookx437": "assets/amy8uookx145.webp",
+    "imy9v0v1k946": "assets/amy9v0v1k674.webp"
   },
   "ui": {
     "bg": "imy7anolk256",
@@ -232,108 +413,129 @@ window.STORY = {
     "box": {
       "c1": "#000000",
       "c2": "#000000",
-      "a": 56,
-      "angle": 322,
+      "a": 50,
+      "angle": 0,
       "r": 0,
       "tc": "#ffffff",
       "bottom": 14,
       "width": 100,
       "wd": 0,
-      "ht": 0,
+      "ht": 204,
       "bw": 0,
-      "bc": "#ffffff",
-      "fz": 100
+      "bc": "#000000",
+      "fz": 100,
+      "blur": 10,
+      "shadow": 0,
+      "shape": ""
     },
     "name": {
       "c1": "#000000",
       "c2": "#000000",
-      "a": 68,
-      "angle": 322,
+      "a": 70,
+      "angle": 0,
       "r": 0,
       "tc": "#ffffff",
       "x": 0,
       "wd": 0,
       "ht": 0,
       "bw": 0,
-      "bc": "#ffffff",
-      "fz": 100
+      "bc": "#000000",
+      "fz": 100,
+      "blur": 10,
+      "shadow": 0,
+      "shape": ""
     },
     "choice": {
       "c1": "#000000",
       "c2": "#000000",
-      "a": 56,
-      "angle": 322,
-      "r": 0,
+      "a": 60,
+      "angle": 0,
+      "r": 10,
       "tc": "#ffffff",
       "top": 30,
       "width": 84,
-      "wd": 0,
-      "ht": 0,
-      "bw": 0,
-      "bc": "#ffffff",
+      "wd": 284,
+      "ht": 61,
+      "bw": 2,
+      "bc": "#000000",
       "fz": 100,
-      "gap": 10
+      "gap": 20,
+      "blur": 10,
+      "shadow": 0,
+      "shape": ""
     },
     "menu": {
       "c1": "#000000",
       "c2": "#000000",
-      "a": 56,
-      "angle": 322,
-      "r": 0,
+      "a": 60,
+      "angle": 0,
+      "r": 10,
       "tc": "#ffffff",
       "top": 20,
       "width": 100,
-      "wd": 0,
+      "wd": 200,
       "ht": 0,
-      "bw": 0,
-      "bc": "#ffffff",
+      "bw": 2,
+      "bc": "#000000",
       "fz": 100,
-      "gap": 12
+      "gap": 14,
+      "blur": 10,
+      "shadow": 0,
+      "shape": ""
     },
     "back": {
       "c1": "#000000",
       "c2": "#000000",
       "a": 0,
-      "angle": 322,
-      "r": 0,
-      "tc": "#000000",
-      "wd": 0,
-      "ht": 0,
-      "bw": 0,
-      "bc": "#ffffff",
-      "fz": 170
-    },
-    "panel": {
-      "c1": "#000000",
-      "c2": "#000000",
-      "a": 56,
-      "angle": 322,
-      "r": 0,
+      "angle": 0,
+      "r": 10,
       "tc": "#ffffff",
       "wd": 0,
       "ht": 0,
       "bw": 0,
-      "bc": "#ffffff",
-      "fz": 100
+      "bc": "#000000",
+      "fz": 170,
+      "blur": 0,
+      "shadow": 0,
+      "shape": ""
+    },
+    "panel": {
+      "c1": "#000000",
+      "c2": "#000000",
+      "a": 60,
+      "angle": 0,
+      "r": 10,
+      "tc": "#ffffff",
+      "wd": 0,
+      "ht": 0,
+      "bw": 2,
+      "bc": "#000000",
+      "fz": 100,
+      "blur": 0,
+      "shadow": 0,
+      "shape": ""
     },
     "slider": {
-      "track": "#787878",
+      "track": "#ffffff",
       "thumb": "#ffffff",
-      "h": 14,
-      "size": 13
+      "h": 2,
+      "size": 14
     },
     "history": {
       "wd": 0,
       "ht": 0,
       "bw": 0,
-      "bc": "#ffffff",
+      "bc": "#000000",
       "fz": 85,
       "c1": "#000000",
       "c2": "#000000",
-      "a": 60,
-      "angle": 90,
-      "r": 8,
-      "tc": "#ffffff"
+      "a": 0,
+      "angle": 0,
+      "r": 10,
+      "tc": "#ffffff",
+      "blur": 0,
+      "shadow": 0,
+      "shape": ""
     },
     "log": {
       "wd": 0,
@@ -341,18 +543,21 @@ window.STORY = {
       "bw": 0,
       "bc": "#ffffff",
       "fz": 100,
-      "c1": "#10142a",
-      "c2": "#10142a",
-      "a": 96,
+      "c1": "#000000",
+      "c2": "#000000",
+      "a": 70,
       "angle": 180,
       "r": 0,
       "tc": "#ffffff",
-      "nc": "#ffc45c"
+      "nc": "#ffffff",
+      "blur": 10,
+      "shadow": 0,
+      "shape": ""
     },
     "list": {
-      "gap": 12,
-      "width": 100,
-      "tall": 52,
+      "gap": 26,
+      "width": 65,
+      "tall": 59,
       "x": 0
     },
     "title": {
@@ -366,58 +571,65 @@ window.STORY = {
       "a": 0,
       "angle": 90,
       "r": 8,
-      "tc": "#ffffff"
+      "tc": "#ffffff",
+      "blur": 0,
+      "shadow": 0,
+      "shape": ""
     },
     "key": {
       "wd": 0,
       "ht": 0,
-      "bw": 0,
-      "bc": "#ffffff",
+      "bw": 2,
+      "bc": "#000000",
       "fz": 100,
-      "c1": "#1c2340",
-      "c2": "#3b4580",
-      "a": 88,
-      "angle": 90,
-      "r": 24,
-      "tc": "#ffffff"
+      "c1": "#000000",
+      "c2": "#000000",
+      "a": 60,
+      "angle": 0,
+      "r": 10,
+      "tc": "#ffffff",
+      "blur": 0,
+      "shadow": 0,
+      "shape": ""
     },
     "note": {
       "wd": 0,
       "ht": 0,
-      "bw": 0,
-      "bc": "#ffffff",
+      "bw": 2,
+      "bc": "#000000",
       "fz": 100,
       "c1": "#000000",
       "c2": "#000000",
-      "a": 65,
-      "angle": 90,
-      "r": 8,
-      "tc": "#ffffff"
+      "a": 60,
+      "angle": 0,
+      "r": 10,
+      "tc": "#ffffff",
+      "blur": 0,
+      "shadow": 0,
+      "shape": ""
     },
     "close": {
       "wd": 0,
       "ht": 0,
       "bw": 0,
-      "bc": "#ffffff",
+      "bc": "#000000",
       "fz": 100,
-      "c1": "#ffffff",
-      "c2": "#ffffff",
-      "a": 100,
-      "angle": 90,
-      "r": 40,
-      "tc": "#000000"
+      "c1": "#000000",
+      "c2": "#000000",
+      "a": 0,
+      "angle": 0,
+      "r": 10,
+      "tc": "#ffffff",
+      "blur": 0,
+      "shadow": 0,
+      "shape": ""
     }
   },
   "pos": {
     "title": {
-      "x": -2,
-      "y": 7,
-      "s": 129
-    },
-    "back": {
       "x": 0,
-      "y": 0,
-      "s": 100
+      "y": 16.76,
+      "s": 129
     },
     "name": {
       "x": 0,
@@ -426,37 +638,73 @@ window.STORY = {
     },
     "panel": {
       "x": 0,
-      "y": 13,
+      "y": 20.62,
       "s": 103
     },
     "helpPanel": {
       "x": 0,
-      "y": 14,
+      "y": 20.58,
       "s": 100
     },
     "help": {
       "x": 0,
-      "y": 14,
+      "y": 18.09,
       "s": 100
     },
     "settings": {
       "x": 0,
-      "y": 13,
+      "y": 17.09,
       "s": 100
     },
     "start": {
       "x": 0,
-      "y": 12,
+      "y": 16.09,
+      "s": 100
+    },
+    "dialog": {
+      "x": 0,
+      "y": 4.35,
+      "s": 100
+    },
+    "more": {
+      "x": -1.8,
+      "y": -0.31,
+      "s": 100
+    },
+    "history": {
+      "x": 1.71,
+      "y": 29.76,
+      "s": 100
+    },
+    "pboard": {
+      "x": 0,
+      "y": 12.74,
       "s": 100
     }
   },
   "chars": {
+    "xmy7b3cdf540": {
+      "name": "校長",
+      "x": 38,
+      "y": -3,
+      "h": 95,
+      "img": "imy7b3kty299",
+      "faces": {}
+    },
+    "xmy7b4zgt303": {
+      "name": "陳窈翊",
+      "x": 30,
+      "y": -23,
+      "h": 108,
+      "img": "imy7b597z998"
+    },
     "xmy8unx68551": {
       "name": "新角色",
       "x": 46,
       "y": 23,
       "h": 47,
-      "img": "imy8uookx437"
+      "img": "imy8uookx437",
+      "r": 0
     }
   },
   "font": "sans",

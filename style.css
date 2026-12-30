@@ -136,3 +136,27 @@ body:has(>main#app){position:relative;overflow:hidden;height:100vh;height:100dvh
 [class^=fx-]{display:inline-block}.fx-bold{font-weight:900}.fx-glow{text-shadow:0 0 8px currentColor}
 .fx-shake{animation:jit .18s infinite}@keyframes jit{25%{translate:-1px 1px}75%{translate:1px -1px}}
 .fx-wave{animation:wave 1s infinite}@keyframes wave{50%{translate:0 -4px}}
+
+.game .dialog{-webkit-backdrop-filter:var(--box-bf,none);backdrop-filter:var(--box-bf,none);box-shadow:var(--box-sh,none);clip-path:var(--box-clip,none)}
+.game .speaker{-webkit-backdrop-filter:var(--name-bf,none);backdrop-filter:var(--name-bf,none);box-shadow:var(--name-sh,none);clip-path:var(--name-clip,none)}
+.game .choice{-webkit-backdrop-filter:var(--choice-bf,none);backdrop-filter:var(--choice-bf,none);box-shadow:var(--choice-sh,none);clip-path:var(--choice-clip,none)}
+.game .btn{-webkit-backdrop-filter:var(--menu-bf,none);backdrop-filter:var(--menu-bf,none);box-shadow:var(--menu-sh,none);clip-path:var(--menu-clip,none)}
+.game .back:not(.imgbtn){-webkit-backdrop-filter:var(--back-bf,none);backdrop-filter:var(--back-bf,none);box-shadow:var(--back-sh,none);clip-path:var(--back-clip,none)}
+.game .panel{-webkit-backdrop-filter:var(--panel-bf,none);backdrop-filter:var(--panel-bf,none);box-shadow:var(--panel-sh,none);clip-path:var(--panel-clip,none)}
+.game .history:not(.imgbtn){-webkit-backdrop-filter:var(--history-bf,none);backdrop-filter:var(--history-bf,none);box-shadow:var(--history-sh,none);clip-path:var(--history-clip,none)}
+.game .light.log{-webkit-backdrop-filter:var(--log-bf,none);backdrop-filter:var(--log-bf,none);box-shadow:var(--log-sh,none);clip-path:var(--log-clip,none)}
+.game h1{-webkit-backdrop-filter:var(--title-bf,none);backdrop-filter:var(--title-bf,none);box-shadow:var(--title-sh,none);clip-path:var(--title-clip,none)}
+.game .key{-webkit-backdrop-filter:var(--key-bf,none);backdrop-filter:var(--key-bf,none);box-shadow:var(--key-sh,none);clip-path:var(--key-clip,none)}
+.game :is(.note,.code){-webkit-backdrop-filter:var(--note-bf,none);backdrop-filter:var(--note-bf,none);box-shadow:var(--note-sh,none);clip-path:var(--note-clip,none)}
+.game .close{-webkit-backdrop-filter:var(--close-bf,none);backdrop-filter:var(--close-bf,none);box-shadow:var(--close-sh,none);clip-path:var(--close-clip,none)}
+.item.frost{-webkit-backdrop-filter:blur(var(--frost));backdrop-filter:blur(var(--frost));background:#ffffff2e;border:1px solid #ffffff80;border-radius:14px;padding:6px}
+.pat{pointer-events:none}
+.pat.grain{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+input[type=checkbox]{-webkit-appearance:none;appearance:none;width:40px;height:22px;border-radius:99px;background:#8886;position:relative;cursor:pointer;vertical-align:middle;margin:0 0 0 8px;transition:background .2s}
+input[type=checkbox]::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0006;transition:left .2s}
+input[type=checkbox]:checked{background:var(--e-accent,var(--slider-thumb))}input[type=checkbox]:checked::after{left:20px}
+
+.game .dialog{background:none;border:0;box-shadow:none;clip-path:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.game .dialog::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--box-img,var(--box-fill)) center/contain no-repeat;border:var(--box-bw) solid var(--box-bc);border-radius:var(--box-r);box-shadow:var(--box-sh,none);clip-path:var(--box-clip,none);-webkit-backdrop-filter:var(--box-bf,none);backdrop-filter:var(--box-bf,none)}
+.game .dialog p{max-height:none;overflow:visible}
+.game .dialog::before{background-size:100% 100%}
