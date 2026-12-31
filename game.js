@@ -15,7 +15,7 @@ const Game = (() => {
   const audio = new Audio(), sound = {vol: 60, mute: false};
   let track = ''; audio.loop = true;
   const mark = (e, o, k) => { e.editRef = [o, k]; return e; };
-  const TEXTS = {"start": "開始遊戲", "settings": "設定", "help": "玩法說明", "helpBody": "點「開始遊戲」選章節。\n閱讀時點畫面任一處繼續；文字還在跑時，點一下會全部顯示。\n出現選項時，點選項決定走向。\n左上角箭頭可回主畫面。遊戲不存檔。", "chapters": "選擇章節", "size": "文字大小", "speed": "顯示速度", "sample": "這是目前的文字大小。", "volume": "音樂音量", "mute": "靜音", "log": "回顧", "logTitle": "對話回顧", "next": "繼續", "replay": "重玩本章", "menu": "回章節選單", "skip": "跳過", "win": "通關！", "wrongCode": "密碼不對", "wrongOrder": "順序不對，重新開始", "unset": "這個玩法還沒設定完成。", "missing": "這個分支還沒寫好。"};
+  const TEXTS = {"loading": "載入中", "start": "開始遊戲", "settings": "設定", "help": "玩法說明", "helpBody": "點「開始遊戲」選章節。\n閱讀時點畫面任一處繼續；文字還在跑時，點一下會全部顯示。\n出現選項時，點選項決定走向。\n左上角箭頭可回主畫面。遊戲不存檔。", "chapters": "選擇章節", "size": "文字大小", "speed": "顯示速度", "sample": "這是目前的文字大小。", "volume": "音樂音量", "mute": "靜音", "log": "回顧", "logTitle": "對話回顧", "next": "繼續", "replay": "重玩本章", "menu": "回章節選單", "skip": "跳過", "win": "通關！", "wrongCode": "密碼不對", "wrongOrder": "順序不對，重新開始", "unset": "這個玩法還沒設定完成。", "missing": "這個分支還沒寫好。"};
   for (const k of ['box', 'name', 'choice', 'menu', 'back', 'panel', 'history', 'log']) Object.assign(DEF[k], {bw: 0, bc: '#ffffff'});
   Object.assign(DEF, {
     title: {c1: '#000000', c2: '#000000', a: 0, angle: 90, r: 8, tc: '#ffffff'},
@@ -25,7 +25,7 @@ const Game = (() => {
   });
   const GROUPS = ['box', 'name', 'choice', 'menu', 'back', 'panel', 'history', 'log', 'title', 'key', 'note', 'close'];
   for (const k of GROUPS) DEF[k] = {bw: 0, bc: '#ffffff', fz: k === 'title' ? 180 : k === 'history' ? 85 : k === 'back' ? 170 : 100, ...DEF[k]};
-  for (const k of GROUPS) DEF[k] = {wd: 0, ht: 0, ...DEF[k]};
+  for (const k of GROUPS) DEF[k] = {wd: null, ht: null, ...DEF[k]};
   const plain = t => (t || '').replace(/⟦[^|⟧]*\|([^⟧]*)⟧/g, '$1');
   function rich(t) {
     const out = [];
@@ -51,7 +51,58 @@ const Game = (() => {
   }
   for (const k of GROUPS) DEF[k] = {blur: 0, shadow: 0, shape: '', ...DEF[k]};
   const SHAPES = {slant: 'polygon(6% 0,100% 0,94% 100%,0 100%)', notch: 'polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)', wave: 'polygon(0 8%,12% 0,27% 8%,45% 0,62% 8%,80% 0,100% 8%,100% 92%,86% 100%,70% 92%,52% 100%,34% 92%,16% 100%,0 92%)', hex: 'polygon(7% 0,93% 0,100% 50%,93% 100%,7% 100%,0 50%)'};
+  // 版面只記尺寸與位置；顏色、劇情三種裝置共用
+  const SIZE_KEYS = ['wd', 'ht', 'fz', 'gap', 'tall', 'width', 'x', 'top', 'bottom', 'height', 'r', 'bw', 'blur', 'shadow', 'size', 'h'], FX = ['zoom', 'x', 'y', 'r', 'flipX', 'flipY'], PLACE = ['x', 'y', 'w', 'h', 'r', 'flipX', 'flipY', 'pos', 'tx', 'ty'];
+  const pick = (o, keys) => Object.fromEntries(keys.filter(k => o[k] !== undefined).map(k => [k, o[k]]));
+  function movables(s) {
+    const out = Object.entries(s.chars || {}).map(([id, c]) => ['char:' + id, c]);
+    s.chapters.forEach((c, i) => Object.entries(c.nodes).forEach(([n, node]) => (node.items || []).forEach((t, k) => out.push([`item:${i}:${n}:${k}`, t]))));
+    s.chapters.forEach((c, i) => Object.entries(c.nodes).forEach(([n, node]) => (Array.isArray(node.puzzle) ? node.puzzle : []).forEach((b, j) => {
+      Object.entries(b.layout || {}).forEach(([name, o]) => out.push([`pz:${i}:${n}:${j}:${name}`, o]));
+      (b.list || []).forEach((t, k) => out.push([`pzi:${i}:${n}:${j}:${k}`, t]));
+    })));
+    return out;
+  }
+  const snapLayout = s => structuredClone({pos: s.pos, theme: Object.fromEntries(Object.entries(s.theme).map(([k, t]) => [k, pick(t, SIZE_KEYS)])),
+    chapters: s.chapters.map(c => c.pos || null), fx: Object.fromEntries(Object.entries(s.scenes).map(([k, x]) => [k, pick(x.fx || {}, FX)])), box: {...s.box}, textSize: s.textAll?.size ?? 100, objects: Object.fromEntries(movables(s).map(([k, o]) => [k, pick(o, PLACE)]))});
+  function applyLayout(s, l) {
+    l = structuredClone(l); s.pos = l.pos || {};
+    for (const [k, v] of Object.entries(l.fx || {})) if (s.scenes[k]) Object.assign(s.scenes[k].fx ||= {}, v);
+    if (l.box) Object.assign(s.box ||= {}, l.box);
+    if (l.textSize !== undefined) (s.textAll ||= {}).size = l.textSize;
+    for (const [k, v] of Object.entries(l.theme || {})) Object.assign(s.theme[k] ||= {}, v);
+    s.chapters.forEach((c, i) => { if (l.chapters?.[i]) c.pos = l.chapters[i]; else delete c.pos; });
+    for (const [k, o] of movables(s)) if (l.objects?.[k]) { delete o.r; delete o.flipX; delete o.flipY; Object.assign(o, l.objects[k]); }
+  }
+  const detect = () => innerWidth < innerHeight ? 'phone' : matchMedia('(pointer: coarse)').matches ? 'tablet' : 'desktop';
+  function boot(root, story) {
+    upgrade(story);
+    const box = document.createElement('div'); box.className = 'loading';
+    const text = document.createElement('p'), bar = document.createElement('progress'); box.append(text, bar); document.body.append(box);
+    const name = story.texts.loading, keep = [];
+    const image = src => new Promise((ok, no) => { const i = new Image(); keep.push(i); i.onload = () => (i.decode ? i.decode() : Promise.resolve()).then(ok, ok); i.onerror = no; i.src = src; });
+    const jobs = [
+      ...[...Object.values(story.images), ...Object.values(story.variants || {}).flatMap(Object.values)].map(p => () => image(p)),
+      ...Object.entries(story.fonts || {}).map(([id, f]) => () => new FontFace('f_' + id, `url("${f.src}")`).load().then(x => document.fonts.add(x))),
+      ...Object.values(story.music || {}).filter(m => m.src && location.protocol !== 'file:').map(m => () => fetch(m.src).then(r => { if (!r.ok) throw 0; return r.blob(); }))];
+    const run = () => {
+      box.querySelectorAll('button').forEach(b => b.remove());
+      let done = 0, failed = 0; bar.max = jobs.length || 1; bar.value = 0; text.textContent = name;
+      const go = () => { box.remove(); start(root, story); };
+      Promise.all(jobs.map(j => j().catch(() => failed++).finally(() => { bar.value = ++done; text.textContent = `${name} ${Math.round(done / jobs.length * 100)}%`; }))).then(() => {
+        if (!failed) return go();
+        text.textContent = `有 ${failed} 個素材載入失敗`;
+        for (const [t, fn] of [['重試', run], ['直接開始', go]]) { const b = document.createElement('button'); b.textContent = t; b.onclick = fn; box.append(b); }
+      });
+    };
+    run();
+  }
+  function toPercent(theme) {
+    for (const t of Object.values(theme || {})) { if ('wd' in t) t.wd = t.wd ? Math.round(t.wd / 3.9) : null; if ('ht' in t) t.ht = t.ht ? Math.round(t.ht / 8.44) : null; }
+  }
   function upgrade(s) {
+    if (s.sizeVer !== 2) { toPercent(s.theme); Object.values(s.layouts || {}).forEach(l => toPercent(l.theme)); s.sizeVer = 2; }
+    s.variants ||= {}; s.logStyle ||= 'full'; s.box ||= {logW: 86, logH: 70, lightW: 90, lightH: 70};
     s.texts ||= {}; for (const k in TEXTS) s.texts[k] ??= TEXTS[k];
     s.objects ||= {}; s.music ||= {};
     s.chapters.forEach((c, i) => { if (s.pos?.['ch' + i]) { c.pos = s.pos['ch' + i]; delete s.pos['ch' + i]; } });
@@ -130,9 +181,16 @@ const Game = (() => {
   function start(root, story, at, urls = {}) {
     upgrade(story);
     const holder = root.parentElement;
+    let device = window.EDITOR_DEVICE;
+    if (!device) { story.base ||= snapLayout(story); }
     const fit = () => {
-      const W = holder.clientWidth, H = holder.clientHeight, w = Math.min(W, H * 0.6), s = w / 390;
-      if (s) Object.assign(root.style, {position: 'absolute', width: '390px', maxWidth: 'none', height: H / s + 'px', left: (W - w) / 2 + 'px', top: '0', margin: '0', transformOrigin: '0 0', transform: `scale(${s})`});
+      const W = holder.clientWidth, H = holder.clientHeight; if (!W || !H) return;
+      if (!window.EDITOR_DEVICE && detect() !== device) { device = detect(); applyLayout(story, (device !== 'phone' && story.layouts?.[device]) || story.base); }
+      const d = window.EDITOR_DEVICE || device;
+      const s = d === 'phone' ? Math.min(W, H * 0.6) / 390 : Math.min(W / (d === 'tablet' ? 1024 : 1280), H / (d === 'tablet' ? 768 : 720));
+      const width = d === 'phone' ? 390 : W / s;
+      Object.assign(root.style, {position: 'absolute', width: width + 'px', maxWidth: 'none', height: H / s + 'px', left: (W - width * s) / 2 + 'px', top: '0', margin: '0', transformOrigin: '0 0', transform: `scale(${s})`});
+      root.dataset.device = d;
     };
     root.ro?.disconnect(); root.ro = new ResizeObserver(fit); root.ro.observe(holder); fit();
     const tx = story.texts;
@@ -148,9 +206,12 @@ const Game = (() => {
     }
     root.onpointerdown = () => { if (track && audio.paused && story.musicOn) audio.play().catch(() => {}); };
     let timer, scene, history = [];
-    const img = id => url(story.images[id]);
+    const img = id => url(story.variants?.[id]?.[window.EDITOR_DEVICE || root.dataset.device] || story.images[id]);
     function theme() {
-      for (const [k, t] of Object.entries(story.theme)) for (const [p, v] of Object.entries(t)) if ((p === 'wd' || p === 'ht') && !v) root.style.removeProperty(`--${k}-${p}`); else root.style.setProperty(`--${k}-${p}`, ['r', 'h', 'size', 'bw', 'gap', 'tall', 'wd', 'ht'].includes(p) ? v + 'px' : ['top', 'bottom', 'width', 'height', 'x'].includes(p) ? v + '%' : v);
+      for (const [k, t] of Object.entries(story.theme)) for (const [p, v] of Object.entries(t)) if (p === 'wd' || p === 'ht') {
+        if (v === null || v === '') root.style.removeProperty(`--${k}-${p}`); else root.style.setProperty(`--${k}-${p}`, Math.abs(v) + (p === 'wd' ? 'cqw' : 'cqh'));
+        root.style.setProperty(`--${k}-vis`, t.wd === 0 || t.ht === 0 ? 'hidden' : 'visible');
+      } else root.style.setProperty(`--${k}-${p}`, ['r', 'h', 'size', 'bw', 'gap', 'tall', 'wd', 'ht'].includes(p) ? v + 'px' : ['top', 'bottom', 'width', 'height', 'x'].includes(p) ? v + '%' : v);
       for (const k of ['box', 'name', 'choice', 'menu', 'back', 'panel', 'history', 'log', 'title', 'key', 'note', 'close']) { const t = story.theme[k]; root.style.setProperty(`--${k}-fill`, `linear-gradient(${t.angle}deg,${rgba(t.c1, t.a)},${rgba(t.c2, t.a)})`); }
     }
     const place = (e, key, p = story.pos[key]) => { turn(e, p); if (key) e.art = {id: key}; if (p) { e.style.translate = `${p.x}cqw ${p.y}cqh`; e.style.scale = p.s / 100; } return e; };
@@ -167,11 +228,14 @@ const Game = (() => {
     function fitButtons() {
       root.querySelectorAll('button').forEach(b => {
         const g = kind(b); if (!g) return;
+        for (const node of [...b.childNodes]) if (node.nodeType === 3 && node.textContent.trim().length > 1) {
+          const lbl = el('span', 'lbl', node.textContent); node.replaceWith(lbl); place(lbl, 'lbl:' + g);
+        }
         const whole = b.classList.contains('imgbtn'), src = whole ? b.querySelector('img')?.src : img(story.ui['img_' + g]);
         if (!src) return;
         const apply = ([w, h]) => {
           const t = story.theme[g];
-          Object.assign(b.style, {width: (t.wd || Math.min(w, CAP[g])) + 'px', maxWidth: '100%', minWidth: '0', minHeight: '0', height: t.ht ? t.ht + 'px' : 'auto', aspectRatio: t.ht ? 'auto' : `${w} / ${h}`, padding: '0'});
+          Object.assign(b.style, {width: t.wd ?? null ? Math.abs(t.wd) + 'cqw' : t.wd === 0 ? '0' : Math.min(w, CAP[g]) + 'px', maxWidth: 'none', minWidth: '0', minHeight: '0', height: t.ht != null ? Math.abs(t.ht) + 'cqh' : 'auto', aspectRatio: t.ht != null ? 'auto' : `${w} / ${h}`, padding: '0'});
           if (!whole) Object.assign(b.style, {backgroundSize: '100% 100%', border: '0'});
         };
         if (dims[src]) return apply(dims[src]);
@@ -179,11 +243,24 @@ const Game = (() => {
       });
     }
     root.mo?.disconnect(); root.mo = new MutationObserver(fitButtons); root.mo.observe(root, {childList: true, subtree: true});
+    function typeStyle() {
+      const all = story.textAll || {}, fonts = story.fonts || {};
+      const family = v => v?.startsWith('custom:') && fonts[v.slice(7)] ? `"f_${v.slice(7)}"` : {sans: '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif', serif: '"Noto Serif TC","Songti TC",PMingLiU,serif', kai: '"Kaiti TC",BiauKai,DFKai-SB,serif'}[v];
+      for (const [id, f] of Object.entries(fonts)) if (f.src && ![...document.fonts].some(x => x.family.includes('f_' + id))) new FontFace('f_' + id, `url("${url(f.src)}")`).load().then(x => document.fonts.add(x)).catch(() => {});
+      root.style.fontFamily = family(story.font) || family('sans');
+      root.style.fontWeight = all.bold ? '700' : ''; root.style.fontStyle = all.italic ? 'italic' : '';
+      root.style.setProperty('--tscale', (all.size || 100) / 100);
+      for (const k of GROUPS) {
+        const t = story.theme[k], put = (n, v) => v ? root.style.setProperty(`--${k}-${n}`, v) : root.style.removeProperty(`--${k}-${n}`);
+        put('fw', t.fw); put('fi', t.fi); put('ff', family(t.ff));
+      }
+    }
     const background = id => root.style.backgroundImage = img(id) ? `url("${img(id)}")` : 'none';
     function screen(heading, playing) {
       clearInterval(timer); root.onclick = null; root.textContent = ''; root.scrollTop = 0; if (!playing) { root.style.display = 'none'; void root.offsetHeight; root.style.display = ''; }
       root.classList.toggle('playing', !!playing);
-      theme(); pictures(); effects(); root.style.fontFamily = {sans: '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif', serif: '"Noto Serif TC","Songti TC",PMingLiU,serif', kai: '"Kaiti TC",BiauKai,DFKai-SB,serif'}[story.font]; root.style.setProperty('--fs', set.size + 'px');
+      theme(); pictures(); effects(); typeStyle();
+      for (const [k, v] of Object.entries(story.box)) root.style.setProperty('--' + k, Math.max(0, v) + '%'); root.style.fontFamily = {sans: '"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif', serif: '"Noto Serif TC","Songti TC",PMingLiU,serif', kai: '"Kaiti TC",BiauKai,DFKai-SB,serif'}[story.font]; root.style.setProperty('--fs', set.size + 'px');
       if (!playing) { history = []; scene = null; background(story.ui.bg); root.append(mark(place(el('h1', '', heading), 'title'), story, 'title')); }
     }
     function btn(text, fn, cls = 'btn', picture, parent = root) {
@@ -236,7 +313,8 @@ const Game = (() => {
       });
     }
     function showLog() {
-      const log = el('div', 'light log'), list = el('div'); log.art = {id: 'log'};
+      const log = el('div', 'light log'), list = el('div'); log.art = {id: 'log'}; log.classList.toggle('boxed', story.logStyle === 'box');
+      place(list, 'logtext');
       history.forEach(h => { if (h.who) list.append(el('strong', '', h.who)); list.append(el('p', '', h.text)); });
       log.append(mark(el('h2', '', tx.logTitle), tx, 'logTitle'), list);
       btn('✕', () => log.remove(), 'close', null, log).ariaLabel = '關閉';
@@ -245,7 +323,11 @@ const Game = (() => {
     function play(i, id) {
       const c = story.chapters[i]; let node = c.nodes[id];
       if (at?.demo && node) {
-        if (at.puzzle) node = {...node, text: '', choices: [], puzzle: node.puzzle?.length ? node.puzzle : [{t: 'keypad', code: '1234', hint: '提示文字（排版示意）'}]};
+        if (at.puzzle) {
+          const three = [0, 1, 2].map(k => ({obj: 'mock' + (k + 1), x: 8 + k * 31, y: 12, w: 24, tx: 8 + k * 31, ty: 60}));
+          const type = at.type || 'keypad', sample = {t: type, code: '1234', obj: 'mock1', n: 3, list: three, hint: '提示文字（排版示意）'};
+          node = {...node, text: '', choices: [], puzzle: [at.solo ? node.puzzle[at.solo.index] : sample]};
+        }
         else node = {...node, puzzle: [], choices: node.choices.length ? node.choices : [{label: '選項示意一'}, {label: '選項示意二'}]};
       }
       const prev = root.querySelector('.char');
@@ -271,10 +353,10 @@ const Game = (() => {
       const items = (node.items || []).filter(t => img(story.objects[t.obj]?.img));
       const who = story.chars[forced || node.char]; forced = null;
       const shot = who && img(who.faces?.[node.face]?.img || who.img);
-      if (shot) { const e = prev?.getAttribute('src') === shot ? prev : el('img', 'char'); if (e !== prev) e.src = shot; e.className = 'char'; turn(e, who); e.style.translate = e.style.scale = ''; e.alt = who.name; Object.assign(e.style, {left: who.x + '%', bottom: who.y + '%', height: who.h + '%'}); e.art = {id: 'char', obj: who}; root.append(e); }
+      if (shot) { const e = prev?.getAttribute('src') === shot ? prev : el('img', 'char'); if (e !== prev) e.src = shot; e.className = 'char'; turn(e, who.h < 0 ? {...who, flipX: !who.flipX} : who); e.style.translate = e.style.scale = ''; e.alt = who.name; Object.assign(e.style, {left: who.x + '%', bottom: who.y + '%', height: Math.abs(who.h) + '%'}); e.art = {id: 'char', obj: who}; root.append(e); }
       const box = el('div', 'dialog'), p = mark(el('p'), node, 'text');
       if (node.speaker) box.append(mark(place(el('strong', 'speaker', node.speaker), 'name'), node, 'speaker'));
-      box.append(p); root.append(place(box, 'dialog'));
+      box.append(place(p, 'dtext')); root.append(place(box, 'dialog'));
       place(tbtn('log', showLog, 'history', story.ui.history, box), 'history');
       items.forEach(t => {
         const o = story.objects[t.obj], b = btn('', () => {
@@ -282,14 +364,16 @@ const Game = (() => {
           light.append(pic); if (t.desc) light.append(mark(el('p', 'note', t.desc), t, 'desc')); btn('✕', () => light.remove(), 'close', null, light).ariaLabel = '關閉'; root.append(light);
         }, 'item');
         const pic = el('img'); pic.src = img(o.img); pic.alt = o.name; b.append(pic);
-        Object.assign(b.style, {left: t.x + '%', top: t.y + '%', width: t.w + '%'}); turn(b, t); if (t.frost) { b.classList.add('frost'); b.style.setProperty('--frost', t.frost + 'px'); } b.art = {id: 'item' + node.items.indexOf(t), obj: t}; b.classList.add(t.locked ? 'locked' : 'hot'); if (t.locked) { b.onclick = null; b.tabIndex = -1; }
+        Object.assign(b.style, {left: t.x + '%', top: t.y + '%', width: Math.abs(t.w) + '%'}); turn(b, t.w < 0 ? {...t, flipX: !t.flipX} : t); if (t.frost) { b.classList.add('frost'); b.style.setProperty('--frost', t.frost + 'px'); } b.art = {id: 'item' + node.items.indexOf(t), obj: t}; b.classList.add(t.locked ? 'locked' : 'hot'); if (t.locked) { b.onclick = null; b.tabIndex = -1; }
       });
       const options = () => {
         const list = place(el('div', 'choices'), 'choices'); root.append(list);
         node.choices.forEach(ch => mark(btn(ch.label, () => { history.push({text: '▶ ' + ch.label}); play(i, ch.to); }, 'choice', null, list), ch, 'label'));
         if (!node.choices.length) { tbtn('replay', () => { history = []; scene = null; play(i, c.start); }, 'choice', null, list); tbtn('menu', chapters, 'choice', null, list); }
       };
-      const object = id => { const o = story.objects[id]; return o && img(o.img) ? {src: img(o.img), name: o.name} : null; };
+      const object = id => {
+        if (at?.demo && String(id).startsWith('mock')) return {name: '物件' + id.slice(4), src: 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><rect width="200" height="200" rx="24" fill="#8a93c8"/><path d="M0 200 200 0" stroke="#fff" stroke-width="6"/><text x="100" y="125" font-size="80" text-anchor="middle" fill="#222">${id.slice(4)}</text></svg>`)};
+        const o = story.objects[id]; return o && img(o.img) ? {src: img(o.img), name: o.name} : null; };
       const startPuzzle = () => {
         root.onclick = null; box.remove(); root.querySelectorAll('.item').forEach(e => e.remove());
         const stage = el('div', 'stage'); root.append(stage);
@@ -303,7 +387,28 @@ const Game = (() => {
           if (b.t === 'goto') return c.nodes[b.to] ? play(i, b.to) : step();
           if (b.t === 'say') { stage.append(mark(el('p', 'note', b.text || ''), b, 'text')); tbtn('next', step, 'choice', null, stage); return; }
           puzzle(stage, b, b.t === 'cube' ? step : () => { stage.textContent = ''; stage.append(mark(el('p', 'note', b.win || tx.win), b.win ? b : tx, 'win')); tbtn('next', step, 'choice', null, stage); }, object, btn, tx);
-          for (const [q, key] of [['.note', 'pnote'], ['.code', 'pcode'], ['.pad, .board, .field, .row3', 'pboard']]) { const e = stage.querySelector(q); if (e) place(e, key); }
+          const part = (e, name) => {
+            if (!e) return;
+            const tpl = `pz:${b.t}:${name}`;
+            if (at?.solo) {
+              const o = (b.layout ||= {})[name] ||= {};
+              o.pos ||= {...(story.pos[tpl] || {x: 0, y: 0, s: 100})};
+              place(e, tpl, o.pos); e.art = {id: tpl, obj: o};
+            } else { place(e, tpl, b.layout?.[name]?.pos || story.pos[tpl]); e.art = {id: tpl}; }
+          };
+          part(stage.querySelector('.note'), 'note'); part(stage.querySelector('.code'), 'code');
+          part(stage.querySelector('.pad, .board, .field, .row3'), 'board');
+          stage.querySelectorAll('.key').forEach((e, k) => part(e, 'k' + k));
+          const items = (b.list || []).filter(t => object(t.obj));
+          const look = {style: 'shape', color: '#ffffff', a: 45, glow: 6, ...(b.slot || story.slot)};
+          stage.querySelectorAll('.slot').forEach((s, k) => {
+            const src = object(items[k].obj).src, sizer = el('img'), shape = el('span');
+            sizer.src = src; sizer.alt = ''; shape.style.maskImage = shape.style.webkitMaskImage = `url("${src}")`;
+            s.className = 'slot ' + look.style;
+            for (const [n, v] of [['--sc', look.color], ['--sa', look.a / 100], ['--sg', look.glow + 'px']]) s.style.setProperty(n, v);
+            s.append(sizer, shape);
+          });
+          stage.querySelectorAll('.piece').forEach((e, k) => { e.art = at?.solo ? {id: 'itempz' + k, obj: items[k]} : {id: `pz:${b.t}:p${k}`, fixed: true}; });
           if (skip) tbtn('skip', step, 'choice', null, stage);
         };
         step();
@@ -341,5 +446,5 @@ const Game = (() => {
     if (!at) home(); else ({chapters, settings, help}[at.screen] || (() => play(at.chapter, at.node)))();
     return () => { clearInterval(timer); audio.pause(); };
   }
-  return {start, upgrade, plain};
+  return {start, boot, upgrade, plain, snapLayout, applyLayout};
 })();

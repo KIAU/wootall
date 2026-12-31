@@ -406,7 +406,23 @@ window.STORY = {
   "scenes": {
     "xmy7ayzsj534": {
       "name": "新場景2",
-      "img": "imy7azky2734"
+      "img": "imy7azky2734",
+      "fx": {
+        "zoom": 100,
+        "x": 0,
+        "y": 0,
+        "blur": 0,
+        "bright": 100,
+        "sat": 100,
+        "hue": 0,
+        "sepia": 0,
+        "vig": 0,
+        "tint": "#000000",
+        "ta": 0,
+        "r": 0,
+        "psize": 24,
+        "pa": 40
+      }
     }
   },
   "theme": {
@@ -419,8 +435,8 @@ window.STORY = {
       "tc": "#ffffff",
       "bottom": 14,
       "width": 100,
-      "wd": 0,
-      "ht": 204,
+      "wd": null,
+      "ht": 24,
       "bw": 0,
       "bc": "#000000",
       "fz": 100,
@@ -436,8 +452,8 @@ window.STORY = {
       "r": 0,
       "tc": "#ffffff",
       "x": 0,
-      "wd": 0,
-      "ht": 0,
+      "wd": null,
+      "ht": null,
       "bw": 0,
       "bc": "#000000",
       "fz": 100,
@@ -454,8 +470,8 @@ window.STORY = {
       "tc": "#ffffff",
       "top": 30,
       "width": 84,
-      "wd": 284,
-      "ht": 61,
+      "wd": 73,
+      "ht": 7,
       "bw": 2,
       "bc": "#000000",
       "fz": 100,
@@ -473,8 +489,8 @@ window.STORY = {
       "tc": "#ffffff",
       "top": 20,
       "width": 100,
-      "wd": 200,
-      "ht": 0,
+      "wd": 51,
+      "ht": null,
       "bw": 2,
       "bc": "#000000",
       "fz": 100,
@@ -490,8 +506,8 @@ window.STORY = {
       "angle": 0,
       "r": 10,
       "tc": "#ffffff",
-      "wd": 0,
-      "ht": 0,
+      "wd": null,
+      "ht": null,
       "bw": 0,
       "bc": "#000000",
       "fz": 170,
@@ -506,8 +522,8 @@ window.STORY = {
       "angle": 0,
       "r": 10,
       "tc": "#ffffff",
-      "wd": 0,
-      "ht": 0,
+      "wd": null,
+      "ht": null,
       "bw": 2,
       "bc": "#000000",
       "fz": 100,
@@ -522,8 +538,8 @@ window.STORY = {
       "size": 14
     },
     "history": {
-      "wd": 0,
-      "ht": 0,
+      "wd": null,
+      "ht": null,
       "bw": 0,
       "bc": "#000000",
       "fz": 85,
@@ -538,8 +554,8 @@ window.STORY = {
       "shape": ""
     },
     "log": {
-      "wd": 0,
-      "ht": 0,
+      "wd": null,
+      "ht": null,
       "bw": 0,
       "bc": "#ffffff",
       "fz": 100,
@@ -561,8 +577,8 @@ window.STORY = {
       "x": 0
     },
     "title": {
-      "wd": 0,
-      "ht": 0,
+      "wd": null,
+      "ht": null,
       "bw": 0,
       "bc": "#ffffff",
       "fz": 180,
@@ -577,8 +593,8 @@ window.STORY = {
       "shape": ""
     },
     "key": {
-      "wd": 0,
-      "ht": 0,
+      "wd": null,
+      "ht": null,
       "bw": 2,
       "bc": "#000000",
       "fz": 100,
@@ -593,8 +609,8 @@ window.STORY = {
       "shape": ""
     },
     "note": {
-      "wd": 0,
-      "ht": 0,
+      "wd": null,
+      "ht": null,
       "bw": 2,
       "bc": "#000000",
       "fz": 100,
@@ -609,8 +625,8 @@ window.STORY = {
       "shape": ""
     },
     "close": {
-      "wd": 0,
-      "ht": 0,
+      "wd": null,
+      "ht": null,
       "bw": 0,
       "bc": "#000000",
       "fz": 100,
@@ -729,6 +745,543 @@ window.STORY = {
     "wrongCode": "密碼不對",
     "wrongOrder": "順序不對，重新開始",
     "unset": "這個玩法還沒設定完成。",
-    "missing": "這個分支還沒寫好。"
+    "missing": "這個分支還沒寫好。",
+    "loading": "載入中"
+  },
+  "sizeVer": 2,
+  "variants": {},
+  "logStyle": "full",
+  "box": {
+    "logW": 86,
+    "logH": 70,
+    "lightW": 90,
+    "lightH": 70
+  },
+  "textAll": {
+    "size": 100
+  },
+  "layouts": {
+    "tablet": {
+      "pos": {
+        "title": {
+          "x": 0,
+          "y": 11.06,
+          "s": 109
+        },
+        "name": {
+          "x": 0,
+          "y": 0,
+          "s": 100
+        },
+        "panel": {
+          "x": 0,
+          "y": 20.62,
+          "s": 103
+        },
+        "helpPanel": {
+          "x": 0,
+          "y": 20.58,
+          "s": 100
+        },
+        "help": {
+          "x": 0,
+          "y": -6.2,
+          "s": 100
+        },
+        "settings": {
+          "x": 0,
+          "y": -7.2,
+          "s": 100
+        },
+        "start": {
+          "x": 0,
+          "y": -8.2,
+          "s": 100
+        },
+        "dialog": {
+          "x": 0,
+          "y": 4.35,
+          "s": 100
+        },
+        "more": {
+          "x": -1.8,
+          "y": -0.31,
+          "s": 100
+        },
+        "history": {
+          "x": 1.71,
+          "y": 29.76,
+          "s": 100
+        },
+        "pboard": {
+          "x": 0,
+          "y": 12.74,
+          "s": 100
+        },
+        "lbl:history": {
+          "x": -0.85,
+          "y": -5.36,
+          "s": 100
+        },
+        "dtext": {
+          "x": -0.53,
+          "y": -0.67,
+          "s": 100
+        }
+      },
+      "theme": {
+        "box": {
+          "wd": 95,
+          "ht": 24,
+          "fz": 100,
+          "width": 70,
+          "bottom": 14,
+          "r": 0,
+          "bw": 0,
+          "blur": 10,
+          "shadow": 0
+        },
+        "name": {
+          "wd": null,
+          "ht": null,
+          "fz": 100,
+          "x": 0,
+          "r": 0,
+          "bw": 0,
+          "blur": 10,
+          "shadow": 0
+        },
+        "choice": {
+          "wd": null,
+          "ht": null,
+          "fz": 100,
+          "gap": 20,
+          "width": 50,
+          "top": 30,
+          "r": 10,
+          "bw": 2,
+          "blur": 10,
+          "shadow": 0
+        },
+        "menu": {
+          "wd": 51,
+          "ht": null,
+          "fz": 100,
+          "gap": 14,
+          "width": 50,
+          "top": 20,
+          "r": 10,
+          "bw": 2,
+          "blur": 10,
+          "shadow": 0
+        },
+        "back": {
+          "wd": null,
+          "ht": null,
+          "fz": 170,
+          "r": 10,
+          "bw": 0,
+          "blur": 0,
+          "shadow": 0
+        },
+        "panel": {
+          "wd": null,
+          "ht": null,
+          "fz": 100,
+          "r": 10,
+          "bw": 2,
+          "blur": 0,
+          "shadow": 0
+        },
+        "slider": {
+          "size": 14,
+          "h": 2
+        },
+        "history": {
+          "wd": null,
+          "ht": null,
+          "fz": 85,
+          "r": 10,
+          "bw": 0,
+          "blur": 0,
+          "shadow": 0
+        },
+        "log": {
+          "wd": null,
+          "ht": null,
+          "fz": 100,
+          "r": 0,
+          "bw": 0,
+          "blur": 10,
+          "shadow": 0
+        },
+        "list": {
+          "gap": 26,
+          "tall": 59,
+          "width": 50,
+          "x": 0
+        },
+        "title": {
+          "wd": null,
+          "ht": null,
+          "fz": 180,
+          "r": 8,
+          "bw": 0,
+          "blur": 0,
+          "shadow": 0
+        },
+        "key": {
+          "wd": null,
+          "ht": null,
+          "fz": 100,
+          "r": 10,
+          "bw": 2,
+          "blur": 0,
+          "shadow": 0
+        },
+        "note": {
+          "wd": null,
+          "ht": null,
+          "fz": 100,
+          "r": 10,
+          "bw": 2,
+          "blur": 0,
+          "shadow": 0
+        },
+        "close": {
+          "wd": null,
+          "ht": null,
+          "fz": 100,
+          "r": 10,
+          "bw": 0,
+          "blur": 0,
+          "shadow": 0
+        }
+      },
+      "chapters": [
+        {
+          "x": 0,
+          "y": 17.3,
+          "s": 100
+        },
+        {
+          "x": 0,
+          "y": 17.72,
+          "s": 100
+        }
+      ],
+      "fx": {
+        "xmy7aou4h294": {
+          "zoom": 100,
+          "x": 0,
+          "y": 0,
+          "r": 0
+        },
+        "xmy7ayzsj534": {
+          "zoom": 100,
+          "x": 0,
+          "y": 0,
+          "r": 0
+        }
+      },
+      "box": {
+        "logW": 86,
+        "logH": 70,
+        "lightW": 90,
+        "lightH": 70
+      },
+      "textSize": 100,
+      "objects": {
+        "char:xmy7b3cdf540": {
+          "x": 38,
+          "y": -3,
+          "h": 95
+        },
+        "char:xmy7b4zgt303": {
+          "x": 30,
+          "y": -23,
+          "h": 108
+        },
+        "char:xmy8unx68551": {
+          "x": 46,
+          "y": 23,
+          "h": 47,
+          "r": 0
+        },
+        "item:1:n18:0": {
+          "x": 10,
+          "y": 9,
+          "w": 51
+        },
+        "item:1:n18:1": {
+          "x": 40,
+          "y": 37,
+          "w": 51
+        },
+        "pzi:0:n13:0:0": {
+          "x": 67,
+          "y": 5,
+          "w": 23,
+          "tx": 14,
+          "ty": 70
+        }
+      }
+    },
+    "desktop": {
+      "pos": {
+        "title": {
+          "x": 0,
+          "y": 16.76,
+          "s": 129
+        },
+        "name": {
+          "x": 0,
+          "y": 0,
+          "s": 100
+        },
+        "panel": {
+          "x": 0,
+          "y": 20.62,
+          "s": 103
+        },
+        "helpPanel": {
+          "x": 0,
+          "y": 20.58,
+          "s": 100
+        },
+        "help": {
+          "x": 0,
+          "y": 18.09,
+          "s": 100
+        },
+        "settings": {
+          "x": 0,
+          "y": 17.09,
+          "s": 100
+        },
+        "start": {
+          "x": 0,
+          "y": 16.09,
+          "s": 100
+        },
+        "dialog": {
+          "x": 0,
+          "y": 4.35,
+          "s": 100
+        },
+        "more": {
+          "x": -1.8,
+          "y": -0.31,
+          "s": 100
+        },
+        "history": {
+          "x": 1.71,
+          "y": 29.76,
+          "s": 100
+        },
+        "pboard": {
+          "x": 0,
+          "y": 12.74,
+          "s": 100
+        }
+      },
+      "theme": {
+        "box": {
+          "wd": null,
+          "ht": 24,
+          "fz": 100,
+          "width": 70,
+          "bottom": 14,
+          "r": 0,
+          "bw": 0,
+          "blur": 10,
+          "shadow": 0
+        },
+        "name": {
+          "wd": null,
+          "ht": null,
+          "fz": 100,
+          "x": 0,
+          "r": 0,
+          "bw": 0,
+          "blur": 10,
+          "shadow": 0
+        },
+        "choice": {
+          "wd": null,
+          "ht": null,
+          "fz": 100,
+          "gap": 20,
+          "width": 50,
+          "top": 30,
+          "r": 10,
+          "bw": 2,
+          "blur": 10,
+          "shadow": 0
+        },
+        "menu": {
+          "wd": 51,
+          "ht": null,
+          "fz": 100,
+          "gap": 14,
+          "width": 50,
+          "top": 20,
+          "r": 10,
+          "bw": 2,
+          "blur": 10,
+          "shadow": 0
+        },
+        "back": {
+          "wd": null,
+          "ht": null,
+          "fz": 170,
+          "r": 10,
+          "bw": 0,
+          "blur": 0,
+          "shadow": 0
+        },
+        "panel": {
+          "wd": null,
+          "ht": null,
+          "fz": 100,
+          "r": 10,
+          "bw": 2,
+          "blur": 0,
+          "shadow": 0
+        },
+        "slider": {
+          "size": 14,
+          "h": 2
+        },
+        "history": {
+          "wd": null,
+          "ht": null,
+          "fz": 85,
+          "r": 10,
+          "bw": 0,
+          "blur": 0,
+          "shadow": 0
+        },
+        "log": {
+          "wd": null,
+          "ht": null,
+          "fz": 100,
+          "r": 0,
+          "bw": 0,
+          "blur": 10,
+          "shadow": 0
+        },
+        "list": {
+          "gap": 26,
+          "tall": 59,
+          "width": 50,
+          "x": 0
+        },
+        "title": {
+          "wd": null,
+          "ht": null,
+          "fz": 180,
+          "r": 8,
+          "bw": 0,
+          "blur": 0,
+          "shadow": 0
+        },
+        "key": {
+          "wd": null,
+          "ht": null,
+          "fz": 100,
+          "r": 10,
+          "bw": 2,
+          "blur": 0,
+          "shadow": 0
+        },
+        "note": {
+          "wd": null,
+          "ht": null,
+          "fz": 100,
+          "r": 10,
+          "bw": 2,
+          "blur": 0,
+          "shadow": 0
+        },
+        "close": {
+          "wd": null,
+          "ht": null,
+          "fz": 100,
+          "r": 10,
+          "bw": 0,
+          "blur": 0,
+          "shadow": 0
+        }
+      },
+      "chapters": [
+        {
+          "x": 0,
+          "y": 17.3,
+          "s": 100
+        },
+        {
+          "x": 0,
+          "y": 17.72,
+          "s": 100
+        }
+      ],
+      "fx": {
+        "xmy7aou4h294": {
+          "zoom": 100,
+          "x": 0,
+          "y": 0,
+          "r": 0
+        },
+        "xmy7ayzsj534": {
+          "zoom": 100,
+          "x": 0,
+          "y": 0,
+          "r": 0
+        }
+      },
+      "box": {
+        "logW": 86,
+        "logH": 70,
+        "lightW": 90,
+        "lightH": 70
+      },
+      "textSize": 100,
+      "objects": {
+        "char:xmy7b3cdf540": {
+          "x": 38,
+          "y": -3,
+          "h": 95
+        },
+        "char:xmy7b4zgt303": {
+          "x": 30,
+          "y": -23,
+          "h": 108
+        },
+        "char:xmy8unx68551": {
+          "x": 46,
+          "y": 23,
+          "h": 47,
+          "r": 0
+        },
+        "item:1:n18:0": {
+          "x": 10,
+          "y": 9,
+          "w": 51
+        },
+        "item:1:n18:1": {
+          "x": 40,
+          "y": 37,
+          "w": 51
+        },
+        "pzi:0:n13:0:0": {
+          "x": 67,
+          "y": 5,
+          "w": 23,
+          "tx": 14,
+          "ty": 70
+        }
+      }
+    }
   }
 };
